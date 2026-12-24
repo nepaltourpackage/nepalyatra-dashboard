@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepal Yatra – Editable Package & Graph Manager v2 (Offline)</title>
   <meta name="google-site-verification" content="t0tM3jN_mRgLSFzAIYW5T2VLt7tzEY80xjb65f4QeRg" />
-<title>Nepal Yatra – Editable Package & Graph Manager (Offline)</title>
 <style>
   :root {
     --primary: #991b1b;
@@ -108,7 +109,7 @@
   .filter-bar input { flex: 1; min-width: 220px; }
 
   .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-  table { width: 100%; border-collapse: collapse; min-width: 1250px; background: #fff; font-size: 0.84rem; }
+  table { width: 100%; border-collapse: collapse; min-width: 1420px; background: #fff; font-size: 0.84rem; }
   th {
     background: var(--navy);
     color: #fff;
@@ -121,17 +122,17 @@
   td { border-bottom: 1px solid var(--border); padding: 6px 8px; vertical-align: top; }
   tr:hover td { background: #f8fafc; }
   td[contenteditable="true"]:focus { outline: 2px solid var(--gold); background: #fffbeb; border-radius: 3px; }
-  .badge {
+  .veh-pill {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #fff;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
   }
-  .badge-Basic { background: var(--basic); }
-  .badge-Standard { background: var(--standard); }
-  .badge-Premium { background: var(--premium); }
   select.cat-select {
     padding: 3px 6px;
     border-radius: 6px;
@@ -139,7 +140,7 @@
     font-size: 0.8rem;
     font-weight: 600;
   }
-  .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
   @media print {
     .actions, .filter-bar, .no-print { display: none !important; }
     body { padding: 0; background: #fff; }
@@ -151,8 +152,8 @@
 
 <div class="header">
   <div>
-    <h1>Nepal Yatra – Offline Package & Graph Manager</h1>
-    <p>www.NepalYatra.in &nbsp;|&nbsp; +91 7800090599 &nbsp;|&nbsp; 100% Offline Editable Dashboard (No Server Needed)</p>
+    <h1>Nepal Yatra – Offline Package & Graph Manager (v2)</h1>
+    <p>www.NepalYatra.in &nbsp;|&nbsp; +91 7800090599 &nbsp;|&nbsp; Auto Vehicle Assignment by Members (Dzire / Ertiga / Innova / Tempo Traveller)</p>
   </div>
   <div class="actions">
     <button class="btn-add" onclick="addPackage()">+ Add Package</button>
@@ -183,7 +184,7 @@
 
 <div class="card">
   <div class="filter-bar">
-    <input type="text" id="searchInput" placeholder="Search package, destination, pickup, drop, hotel..." oninput="renderTable()">
+    <input type="text" id="searchInput" placeholder="Search package, destination, vehicle, members, pickup, drop..." oninput="renderTable()">
     <select id="catFilter" onchange="renderTable()">
       <option value="All">All Categories (30)</option>
       <option value="Basic">Basic Packages</option>
@@ -202,81 +203,105 @@
     <table>
       <thead>
         <tr>
-          <th style="width:45px">#</th>
-          <th style="width:165px">Package Name</th>
-          <th style="width:95px">Category</th>
-          <th style="width:110px">Start Point</th>
-          <th style="width:110px">Drop Point</th>
-          <th style="width:200px">Sightseeing Destinations</th>
-          <th style="width:200px">Package Includes (Hotel/Meals)</th>
-          <th style="width:110px">Distance / Time (GKP)</th>
-          <th style="width:95px">Price / Person (₹)</th>
-          <th style="width:90px">Duration (N/D)</th>
-          <th style="width:140px">Remarks</th>
-          <th class="no-print" style="width:65px">Action</th>
+          <th style="width:40px">#</th>
+          <th style="width:155px">Package Name</th>
+          <th style="width:90px">Category</th>
+          <th style="width:72px">Members</th>
+          <th style="width:130px">Vehicle (Auto/Edit)</th>
+          <th style="width:105px">Start Point</th>
+          <th style="width:105px">Drop Point</th>
+          <th style="width:185px">Sightseeing Destinations</th>
+          <th style="width:185px">Package Includes</th>
+          <th style="width:105px">Distance / Time</th>
+          <th style="width:90px">Price / Person (₹)</th>
+          <th style="width:80px">Duration</th>
+          <th style="width:125px">Remarks</th>
+          <th class="no-print" style="width:55px">Action</th>
         </tr>
       </thead>
       <tbody id="tableBody"></tbody>
     </table>
   </div>
-  <div class="note">Tip: Click any cell in the table to edit directly. Changes auto-save in your browser (localStorage) and update the graphs immediately.</div>
+  <div class="note">
+    <b>Auto Vehicle Rule (मेंबर के हिसाब से गाड़ी):</b>
+    1–4 Members → <b>Maruti Dzire</b> &nbsp;|&nbsp;
+    5–7 Members → <b>Ertiga</b> &nbsp;|&nbsp;
+    8–10 Members → <b>Innova / Ertiga</b> &nbsp;|&nbsp;
+    11–26+ Members → <b>Tempo Traveller</b>.<br>
+    Tip: <b>Members</b> कॉलम में संख्या बदलें (जैसे 2, 6 या 20) — <b>Vehicle</b> अपने आप अपडेट हो जाएगा। आप चाहें तो Vehicle वाले सेल पर क्लिक करके उसे मैनुअली भी एडिट कर सकते हैं।
+  </div>
 </div>
 
 <script>
+function getVehicleByMembers(m) {
+  const n = parseInt(m, 10) || 0;
+  if (n <= 4) return "Maruti Dzire";
+  if (n <= 7) return "Ertiga";
+  if (n <= 10) return "Innova";
+  return "Tempo Traveller";
+}
+
 const DEFAULT_DATA = [
   // 10 BASIC PACKAGES
-  { id:1, name:"Lumbini Express", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bhairahawa, Lumbini, Lumbini Monastic Zone, Tilaurakot", includes:"Budget Hotel, Breakfast & Dinner", distance:"250 km / 6 hrs", price:3500, duration:"1N / 2D", remarks:"Min. group basis" },
-  { id:2, name:"Lumbini – Pokhara – Manakamana", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Phewa Lake, Manakamana Temple", includes:"Budget Hotel, Breakfast & Dinner", distance:"680 km / 18 hrs", price:3500, duration:"2N / 3D", remarks:"Cable car ticket extra" },
-  { id:3, name:"Pokhara Lake City Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Phewa Lake, Davis Falls, Gupteshwor Cave, Bindhyabasini", includes:"Budget Hotel, Breakfast & Dinner", distance:"650 km / 16 hrs", price:4999, duration:"2N / 3D", remarks:"Standard AC vehicle" },
-  { id:4, name:"Butwal – Tansen – Lumbini", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bhairahawa, Butwal, Tansen (Palpa), Ramgram Stupa, Lumbini", includes:"Budget Hotel, Breakfast & Dinner", distance:"420 km / 10 hrs", price:4500, duration:"2N / 3D", remarks:"Heritage & hill tour" },
-  { id:5, name:"Chitwan Wildlife Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Sauraha, Chitwan National Park, Devghat, Rapti River", includes:"Budget Hotel, Breakfast & Dinner", distance:"520 km / 13 hrs", price:5500, duration:"2N / 3D", remarks:"Safari entry extra" },
-  { id:6, name:"Kathmandu Darshan Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Pashupatinath, Swayambhunath, Boudhanath, Kathmandu Durbar Sq.", includes:"Budget Hotel, Breakfast & Dinner", distance:"780 km / 20 hrs", price:6500, duration:"3N / 4D", remarks:"Temple & heritage" },
-  { id:7, name:"Pokhara – Kathmandu Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Manakamana, Kathmandu, Pashupatinath, Boudhanath", includes:"Budget Hotel, Breakfast & Dinner", distance:"920 km / 24 hrs", price:6500, duration:"4N / 5D", remarks:"Group rate basis" },
-  { id:8, name:"Janakpur Dham Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Dharan, Koshi Tappu", includes:"Budget Hotel, Breakfast & Dinner", distance:"640 km / 15 hrs", price:6999, duration:"3N / 4D", remarks:"Spiritual east tour" },
-  { id:9, name:"Nepal Classic Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Kathmandu, Chitwan, Manakamana", includes:"Budget Hotel, Breakfast & Dinner", distance:"1050 km / 28 hrs", price:8500, duration:"5N / 6D", remarks:"Min. 12 persons" },
-  { id:10, name:"Grand Nepal Budget", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Sarangkot, Kathmandu, Nagarkot, Chitwan, Janakpur", includes:"Budget Hotel, Breakfast & Dinner", distance:"1280 km / 34 hrs", price:12500, duration:"7N / 8D", remarks:"Budget group special" },
+  { id:1, name:"Lumbini Express", category:"Basic", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bhairahawa, Lumbini, Lumbini Monastic Zone, Tilaurakot", includes:"Budget Hotel, Breakfast & Dinner", distance:"250 km / 6 hrs", price:3500, duration:"1N / 2D", remarks:"Min. group basis" },
+  { id:2, name:"Lumbini – Pokhara – Manakamana", category:"Basic", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Phewa Lake, Manakamana Temple", includes:"Budget Hotel, Breakfast & Dinner", distance:"680 km / 18 hrs", price:3500, duration:"2N / 3D", remarks:"Cable car ticket extra" },
+  { id:3, name:"Pokhara Lake City Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Phewa Lake, Davis Falls, Gupteshwor Cave, Bindhyabasini", includes:"Budget Hotel, Breakfast & Dinner", distance:"650 km / 16 hrs", price:4999, duration:"2N / 3D", remarks:"Standard AC vehicle" },
+  { id:4, name:"Butwal – Tansen – Lumbini", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bhairahawa, Butwal, Tansen (Palpa), Ramgram Stupa, Lumbini", includes:"Budget Hotel, Breakfast & Dinner", distance:"420 km / 10 hrs", price:4500, duration:"2N / 3D", remarks:"Heritage & hill tour" },
+  { id:5, name:"Chitwan Wildlife Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Sauraha, Chitwan National Park, Devghat, Rapti River", includes:"Budget Hotel, Breakfast & Dinner", distance:"520 km / 13 hrs", price:5500, duration:"2N / 3D", remarks:"Safari entry extra" },
+  { id:6, name:"Kathmandu Darshan Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Pashupatinath, Swayambhunath, Boudhanath, Kathmandu Durbar Sq.", includes:"Budget Hotel, Breakfast & Dinner", distance:"780 km / 20 hrs", price:6500, duration:"3N / 4D", remarks:"Temple & heritage" },
+  { id:7, name:"Pokhara – Kathmandu Basic", category:"Basic", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Manakamana, Kathmandu, Pashupatinath, Boudhanath", includes:"Budget Hotel, Breakfast & Dinner", distance:"920 km / 24 hrs", price:6500, duration:"4N / 5D", remarks:"Group rate basis" },
+  { id:8, name:"Janakpur Dham Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Dharan, Koshi Tappu", includes:"Budget Hotel, Breakfast & Dinner", distance:"640 km / 15 hrs", price:6999, duration:"3N / 4D", remarks:"Spiritual east tour" },
+  { id:9, name:"Nepal Classic Basic", category:"Basic", members:20, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Kathmandu, Chitwan, Manakamana", includes:"Budget Hotel, Breakfast & Dinner", distance:"1050 km / 28 hrs", price:8500, duration:"5N / 6D", remarks:"Min. 12 persons" },
+  { id:10, name:"Grand Nepal Budget", category:"Basic", members:20, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Sarangkot, Kathmandu, Nagarkot, Chitwan, Janakpur", includes:"Budget Hotel, Breakfast & Dinner", distance:"1280 km / 34 hrs", price:12500, duration:"7N / 8D", remarks:"Budget group special" },
 
   // 10 STANDARD PACKAGES
-  { id:11, name:"New Year Special Standard", category:"Standard", start:"Gorakhpur Rly Stn", drop:"Gorakhpur Rly Stn", destinations:"Pokhara, Kathmandu, Chitwan, Pashupatinath, Boudhanath, Phewa Lake", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"980 km / 26 hrs", price:14499, duration:"5N / 6D", remarks:"Ertiga (7+) / Tempo / Innova" },
-  { id:12, name:"Pokhara Scenic Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Sarangkot, World Peace Pagoda, Begnas Lake, Rupa Lake, Pumdikot", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"690 km / 17 hrs", price:9999, duration:"3N / 4D", remarks:"Family favorite" },
-  { id:13, name:"Kathmandu Valley Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Patan Durbar Sq., Bhaktapur Durbar Sq., Garden of Dreams, Chandragiri Hills", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"810 km / 21 hrs", price:11499, duration:"3N / 4D", remarks:"All valley highlights" },
-  { id:14, name:"Bandipur – Gorkha – Pokhara", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bandipur, Gorkha Palace, Manakamana, Pokhara, Mahendra Cave, Bat Cave", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"760 km / 19 hrs", price:10999, duration:"4N / 5D", remarks:"Culture & nature" },
-  { id:15, name:"Chitwan – Pokhara Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Chitwan National Park, Sauraha, Pokhara, Phewa Lake, Bindhyabasini", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"820 km / 21 hrs", price:12499, duration:"4N / 5D", remarks:"Tharu show included" },
-  { id:16, name:"Nagarkot Sunrise Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Nagarkot, Dhulikhel, Namo Buddha, Bhaktapur", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"860 km / 22 hrs", price:12999, duration:"4N / 5D", remarks:"Himalayan sunrise view" },
-  { id:17, name:"Kakani – Kulekhani – KTM", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Kakani, Kulekhani, Shivapuri National Park", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"890 km / 23 hrs", price:13499, duration:"4N / 5D", remarks:"Offbeat scenic tour" },
-  { id:18, name:"Bardia – Lumbini Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Tilaurakot, Bardia National Park", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"720 km / 18 hrs", price:13999, duration:"4N / 5D", remarks:"West Nepal wildlife" },
-  { id:19, name:"Eastern Nepal Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Halesi Mahadev, Dharan, Koshi Tappu", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"940 km / 24 hrs", price:14999, duration:"5N / 6D", remarks:"Temple & wetland tour" },
-  { id:20, name:"Complete Nepal Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Manakamana, Kathmandu, Nagarkot, Chitwan", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"1120 km / 30 hrs", price:16499, duration:"6N / 7D", remarks:"Best value family plan" },
+  { id:11, name:"New Year Special Standard", category:"Standard", members:7, vehicle:"Ertiga", start:"Gorakhpur Rly Stn", drop:"Gorakhpur Rly Stn", destinations:"Pokhara, Kathmandu, Chitwan, Pashupatinath, Boudhanath, Phewa Lake", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"980 km / 26 hrs", price:14499, duration:"5N / 6D", remarks:"Ertiga (7+) / Tempo / Innova" },
+  { id:12, name:"Pokhara Scenic Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Sarangkot, World Peace Pagoda, Begnas Lake, Rupa Lake, Pumdikot", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"690 km / 17 hrs", price:9999, duration:"3N / 4D", remarks:"Family favorite" },
+  { id:13, name:"Kathmandu Valley Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Patan Durbar Sq., Bhaktapur Durbar Sq., Garden of Dreams, Chandragiri Hills", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"810 km / 21 hrs", price:11499, duration:"3N / 4D", remarks:"All valley highlights" },
+  { id:14, name:"Bandipur – Gorkha – Pokhara", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bandipur, Gorkha Palace, Manakamana, Pokhara, Mahendra Cave, Bat Cave", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"760 km / 19 hrs", price:10999, duration:"4N / 5D", remarks:"Culture & nature" },
+  { id:15, name:"Chitwan – Pokhara Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Chitwan National Park, Sauraha, Pokhara, Phewa Lake, Bindhyabasini", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"820 km / 21 hrs", price:12499, duration:"4N / 5D", remarks:"Tharu show included" },
+  { id:16, name:"Nagarkot Sunrise Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Nagarkot, Dhulikhel, Namo Buddha, Bhaktapur", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"860 km / 22 hrs", price:12999, duration:"4N / 5D", remarks:"Himalayan sunrise view" },
+  { id:17, name:"Kakani – Kulekhani – KTM", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Kakani, Kulekhani, Shivapuri National Park", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"890 km / 23 hrs", price:13499, duration:"4N / 5D", remarks:"Offbeat scenic tour" },
+  { id:18, name:"Bardia – Lumbini Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Tilaurakot, Bardia National Park", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"720 km / 18 hrs", price:13999, duration:"4N / 5D", remarks:"West Nepal wildlife" },
+  { id:19, name:"Eastern Nepal Standard", category:"Standard", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Halesi Mahadev, Dharan, Koshi Tappu", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"940 km / 24 hrs", price:14999, duration:"5N / 6D", remarks:"Temple & wetland tour" },
+  { id:20, name:"Complete Nepal Standard", category:"Standard", members:20, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Manakamana, Kathmandu, Nagarkot, Chitwan", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"1120 km / 30 hrs", price:16499, duration:"6N / 7D", remarks:"Best value family plan" },
 
   // 10 PREMIUM PACKAGES
-  { id:21, name:"2-Member Luxury Private", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan (Private Sightseeing)", includes:"4★/5★ Hotel, All Meals, Private Maruti Dzire", distance:"980 km / 26 hrs", price:27500, duration:"5N / 6D", remarks:"₹55,000 Total for 2" },
-  { id:22, name:"Luxury Golden Triangle", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan National Park, Sarangkot", includes:"4★/5★ Resort, Multi-Cuisine Meals, SUV & Guide", distance:"980 km / 26 hrs", price:19999, duration:"5N / 6D", remarks:"VIP darshan & safari" },
-  { id:23, name:"Muktinath – Jomsom Premium", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Jomsom, Muktinath, Bindhyabasini, Phewa Lake", includes:"4★ Hotel, All Meals, SUV / Flight Assist", distance:"1180 km / 32 hrs", price:24999, duration:"5N / 6D", remarks:"Permits extra if flight" },
-  { id:24, name:"Pokhara Royal Honeymoon", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Sarangkot, Begnas Lake, Rupa Lake, Pumdikot, Peace Pagoda", includes:"4★/5★ Lake Resort, All Meals, Private SUV", distance:"690 km / 17 hrs", price:21999, duration:"4N / 5D", remarks:"Couple special decor" },
-  { id:25, name:"Kathmandu Heritage Luxury", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Pashupatinath, Boudhanath, Patan, Bhaktapur, Chandragiri Hills", includes:"5★ Hotel, Buffet Meals, Private Guide & SUV", distance:"810 km / 21 hrs", price:22999, duration:"4N / 5D", remarks:"Guided heritage walk" },
-  { id:26, name:"Chitwan Luxury Jungle Retreat", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Chitwan National Park, Sauraha, Devghat, Rapti River", includes:"4★/5★ Jungle Resort, All Meals, Jeep Safari & SUV", distance:"520 km / 13 hrs", price:18999, duration:"3N / 4D", remarks:"Guided jeep safari" },
-  { id:27, name:"Ilam & Shree Antu Tea Luxury", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Ilam, Shree Antu, Dharan, Koshi Tappu", includes:"4★ Boutique Resort, All Meals, Private SUV", distance:"1080 km / 28 hrs", price:25999, duration:"5N / 6D", remarks:"Tea garden sunrise" },
-  { id:28, name:"Everest Gateway Lukla Add-On", category:"Premium", start:"Gorakhpur", drop:"Kathmandu / GKP", destinations:"Kathmandu, Lukla (Everest Gateway), Nagarkot, Bhaktapur", includes:"4★/5★ Hotel, All Meals, SUV & Flight Coord.", distance:"1050 km + Flight", price:32999, duration:"5N / 6D", remarks:"Weather dependent" },
-  { id:29, name:"Nagarkot – Dhulikhel Wellness", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Nagarkot, Dhulikhel, Namo Buddha, Shivapuri", includes:"5★ Hill Resort, All Meals, Private SUV & Guide", distance:"880 km / 23 hrs", price:26999, duration:"5N / 6D", remarks:"Luxury mountain stay" },
-  { id:30, name:"Grand Nepal Royal Tour", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Muktinath, Kathmandu, Nagarkot, Chitwan, Janakpur", includes:"5★ Luxury Hotels, All Meals, Innova Crysta & Guide", distance:"1450 km / 38 hrs", price:34999, duration:"8N / 9D", remarks:"All-inclusive VIP" }
+  { id:21, name:"2-Member Luxury Private", category:"Premium", members:2, vehicle:"Maruti Dzire", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan (Private Sightseeing)", includes:"4★/5★ Hotel, All Meals, Private Maruti Dzire", distance:"980 km / 26 hrs", price:27500, duration:"5N / 6D", remarks:"₹55,000 Total for 2" },
+  { id:22, name:"Luxury Golden Triangle", category:"Premium", members:8, vehicle:"Innova", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan National Park, Sarangkot", includes:"4★/5★ Resort, Multi-Cuisine Meals, SUV & Guide", distance:"980 km / 26 hrs", price:19999, duration:"5N / 6D", remarks:"VIP darshan & safari" },
+  { id:23, name:"Muktinath – Jomsom Premium", category:"Premium", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Jomsom, Muktinath, Bindhyabasini, Phewa Lake", includes:"4★ Hotel, All Meals, SUV / Flight Assist", distance:"1180 km / 32 hrs", price:24999, duration:"5N / 6D", remarks:"Permits extra if flight" },
+  { id:24, name:"Pokhara Royal Honeymoon", category:"Premium", members:2, vehicle:"Maruti Dzire", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Sarangkot, Begnas Lake, Rupa Lake, Pumdikot, Peace Pagoda", includes:"4★/5★ Lake Resort, All Meals, Private Car", distance:"690 km / 17 hrs", price:21999, duration:"4N / 5D", remarks:"Couple special decor" },
+  { id:25, name:"Kathmandu Heritage Luxury", category:"Premium", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Pashupatinath, Boudhanath, Patan, Bhaktapur, Chandragiri Hills", includes:"5★ Hotel, Buffet Meals, Private Guide & SUV", distance:"810 km / 21 hrs", price:22999, duration:"4N / 5D", remarks:"Guided heritage walk" },
+  { id:26, name:"Chitwan Luxury Jungle Retreat", category:"Premium", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Chitwan National Park, Sauraha, Devghat, Rapti River", includes:"4★/5★ Jungle Resort, All Meals, Jeep Safari & SUV", distance:"520 km / 13 hrs", price:18999, duration:"3N / 4D", remarks:"Guided jeep safari" },
+  { id:27, name:"Ilam & Shree Antu Tea Luxury", category:"Premium", members:8, vehicle:"Innova", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Ilam, Shree Antu, Dharan, Koshi Tappu", includes:"4★ Boutique Resort, All Meals, Private SUV", distance:"1080 km / 28 hrs", price:25999, duration:"5N / 6D", remarks:"Tea garden sunrise" },
+  { id:28, name:"Everest Gateway Lukla Add-On", category:"Premium", members:2, vehicle:"Maruti Dzire", start:"Gorakhpur", drop:"Kathmandu / GKP", destinations:"Kathmandu, Lukla (Everest Gateway), Nagarkot, Bhaktapur", includes:"4★/5★ Hotel, All Meals, SUV & Flight Coord.", distance:"1050 km + Flight", price:32999, duration:"5N / 6D", remarks:"Weather dependent" },
+  { id:29, name:"Nagarkot – Dhulikhel Wellness", category:"Premium", members:4, vehicle:"Maruti Dzire", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Nagarkot, Dhulikhel, Namo Buddha, Shivapuri", includes:"5★ Hill Resort, All Meals, Private Car & Guide", distance:"880 km / 23 hrs", price:26999, duration:"5N / 6D", remarks:"Luxury mountain stay" },
+  { id:30, name:"Grand Nepal Royal Tour", category:"Premium", members:16, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Muktinath, Kathmandu, Nagarkot, Chitwan, Janakpur", includes:"5★ Luxury Hotels, All Meals, Luxury Tempo & Guide", distance:"1450 km / 38 hrs", price:34999, duration:"8N / 9D", remarks:"All-inclusive VIP" }
 ];
 
 let packages = [];
 function loadData() {
-  const saved = localStorage.getItem('nepalYatraPackagesV1');
+  const saved = localStorage.getItem('nepalYatraPackagesV2');
   if (saved) {
     try { packages = JSON.parse(saved); return; } catch(e) {}
   }
   packages = JSON.parse(JSON.stringify(DEFAULT_DATA));
 }
 function saveData() {
-  localStorage.setItem('nepalYatraPackagesV1', JSON.stringify(packages));
+  localStorage.setItem('nepalYatraPackagesV2', JSON.stringify(packages));
 }
 
 function updateField(idx, field, val) {
   if (field === 'price' || field === 'id') {
     const num = parseFloat(String(val).replace(/[^0-9.]/g, ''));
     packages[idx][field] = isNaN(num) ? 0 : num;
+  } else if (field === 'members') {
+    const num = parseInt(String(val).replace(/[^0-9]/g, ''), 10);
+    packages[idx].members = isNaN(num) || num < 1 ? 1 : num;
+    packages[idx].vehicle = getVehicleByMembers(packages[idx].members);
+    saveData();
+    renderAll();
+    return;
   } else {
     packages[idx][field] = val.trim();
   }
@@ -291,6 +316,8 @@ function addPackage() {
     id: nextId,
     name: "New Nepal Package",
     category: "Standard",
+    members: 6,
+    vehicle: "Ertiga",
     start: "Gorakhpur",
     drop: "Gorakhpur",
     destinations: "Pokhara, Kathmandu",
@@ -356,7 +383,6 @@ function renderCharts() {
   const list = filter === 'All' ? packages : packages.filter(p => p.category === filter);
   const maxPrice = Math.max(1000, ...list.map(p => Number(p.price) || 0));
 
-  // Bar Chart SVG
   const barW = 24, gap = 10, padL = 55, padB = 45, padT = 20, h = 230;
   const w = Math.max(580, padL + list.length * (barW + gap) + 20);
   const colors = { Basic: '#1d4ed8', Standard: '#b91c1c', Premium: '#b45309' };
@@ -375,7 +401,7 @@ function renderCharts() {
     const y = h - padB - bh;
     const col = colors[p.category] || '#475569';
     bars += `<g>
-      <title>#${p.id} ${p.name} (${p.category}): ₹${price.toLocaleString('en-IN')}</title>
+      <title>#${p.id} ${p.name} (${p.members} Members · ${p.vehicle}): ₹${price.toLocaleString('en-IN')}</title>
       <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="3" fill="${col}" />
       <text x="${x + barW/2}" y="${h - padB + 14}" text-anchor="middle" font-size="10" fill="#334155">#${p.id}</text>
       <text x="${x + barW/2}" y="${y - 4}" text-anchor="middle" font-size="8.5" fill="#1e293b">${Math.round(price/1000)}k</text>
@@ -383,7 +409,6 @@ function renderCharts() {
   });
   document.getElementById('priceChart').innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${bars}</svg>`;
 
-  // Category Summary Chart SVG
   const cats = ['Basic', 'Standard', 'Premium'];
   const cStats = cats.map(c => {
     const items = packages.filter(p => p.category === c);
@@ -412,7 +437,7 @@ function renderTable() {
 
   packages.forEach((p, idx) => {
     if (cat !== 'All' && p.category !== cat) return;
-    const blob = `${p.id} ${p.name} ${p.category} ${p.start} ${p.drop} ${p.destinations} ${p.includes} ${p.distance} ${p.duration} ${p.remarks}`.toLowerCase();
+    const blob = `${p.id} ${p.name} ${p.category} ${p.members} ${p.vehicle} ${p.start} ${p.drop} ${p.destinations} ${p.includes} ${p.distance} ${p.duration} ${p.remarks}`.toLowerCase();
     if (q && !blob.includes(q)) return;
 
     const tr = document.createElement('tr');
@@ -426,6 +451,8 @@ function renderTable() {
           <option value="Premium" ${p.category==='Premium'?'selected':''}>Premium</option>
         </select>
       </td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'members', this.innerText)"><b>${p.members}</b></td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'vehicle', this.innerText)"><span class="veh-pill">${p.vehicle}</span></td>
       <td contenteditable="true" onblur="updateField(${idx}, 'start', this.innerText)">${p.start}</td>
       <td contenteditable="true" onblur="updateField(${idx}, 'drop', this.innerText)">${p.drop}</td>
       <td contenteditable="true" onblur="updateField(${idx}, 'destinations', this.innerText)">${p.destinations}</td>
@@ -441,13 +468,13 @@ function renderTable() {
 }
 
 function exportCSV() {
-  const headers = ['Serial No','Package Name','Category','Start Point','Drop Point','Sightseeing Destinations','Package Includes','Distance/Time (GKP)','Price Per Person (INR)','Duration (N/D)','Remarks'];
-  const rows = packages.map(p => [p.id,p.name,p.category,p.start,p.drop,p.destinations,p.includes,p.distance,p.price,p.duration,p.remarks]
+  const headers = ['Serial No','Package Name','Category','Members','Vehicle','Start Point','Drop Point','Sightseeing Destinations','Package Includes','Distance/Time (GKP)','Price Per Person (INR)','Duration (N/D)','Remarks'];
+  const rows = packages.map(p => [p.id,p.name,p.category,p.members,p.vehicle,p.start,p.drop,p.destinations,p.includes,p.distance,p.price,p.duration,p.remarks]
     .map(v => `"${String(v).replace(/"/g,'""')}"`).join(','));
   const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'Nepal_Yatra_Packages.csv';
+  a.download = 'Nepal_Yatra_Packages_v2.csv';
   a.click();
 }
 
@@ -455,7 +482,7 @@ function exportJSON() {
   const blob = new Blob([JSON.stringify(packages, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'Nepal_Yatra_Backup.json';
+  a.download = 'Nepal_Yatra_Backup_v2.json';
   a.click();
 }
 
