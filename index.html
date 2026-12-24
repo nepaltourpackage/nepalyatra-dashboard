@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nepal Yatra – Editable Package & Graph Manager v2 (Offline)</title>
-  <meta name="google-site-verification" content="t0tM3jN_mRgLSFzAIYW5T2VLt7tzEY80xjb65f4QeRg" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<title>Nepal Yatra – Editable Package & Graph Manager v3 (Responsive)</title>
+<meta name="google-site-verification" content="t0tM3jN_mRgLSFzAIYW5T2VLt7tzEY80xjb65f4QeRg" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <style>
   :root {
@@ -23,96 +22,190 @@
     --standard: #b91c1c;
     --premium: #b45309;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 16px; }
-  .header {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  body {
+    padding: clamp(8px, 2vw, 20px);
+  }
+
+  /* Header & Navbar */
+  .site-header {
     background: linear-gradient(135deg, var(--navy) 0%, var(--primary-dark) 100%);
     color: #fff;
-    padding: 18px 24px;
-    border-radius: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  }
+  .site-header .navbar {
+    background: rgba(0, 0, 0, 0.25) !important;
+    padding: 10px 16px;
+  }
+  .header-body {
+    padding: clamp(14px, 3vw, 24px);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    gap: 14px;
   }
-  .header h1 { font-size: 1.5rem; letter-spacing: 0.3px; }
-  .header p { font-size: 0.88rem; color: #fde68a; margin-top: 4px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  button {
+  .header-title h1 {
+    font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .header-title p {
+    font-size: clamp(0.78rem, 1.5vw, 0.9rem);
+    color: #fde68a;
+    margin: 6px 0 0;
+    line-height: 1.4;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+  @media (min-width: 992px) {
+    .actions { width: auto; justify-content: flex-end; }
+  }
+  .actions button {
     cursor: pointer;
     border: none;
-    border-radius: 6px;
-    padding: 8px 14px;
-    font-size: 0.85rem;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 0.82rem;
     font-weight: 600;
-    transition: 0.15s;
+    transition: transform 0.12s, background 0.15s;
+    flex: 1 1 auto;
+    min-width: 110px;
+    text-align: center;
   }
+  @media (min-width: 768px) {
+    .actions button { flex: 0 0 auto; min-width: unset; }
+  }
+  .actions button:active { transform: scale(0.97); }
   .btn-gold { background: var(--gold); color: #fff; }
-  .btn-gold:hover { background: #b45309; }
-  .btn-light { background: #fff; color: var(--navy); }
-  .btn-light:hover { background: #e2e8f0; }
-  .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.5); color: #fff; }
-  .btn-outline:hover { background: rgba(255,255,255,0.15); }
-  .btn-danger { background: #dc2626; color: #fff; padding: 5px 10px; font-size: 0.78rem; }
+  .btn-gold:hover { background: #b45309; color: #fff; }
+  .btn-light-custom { background: #fff; color: var(--navy); }
+  .btn-light-custom:hover { background: #e2e8f0; }
+  .btn-outline-custom { background: transparent; border: 1px solid rgba(255,255,255,0.55); color: #fff; }
+  .btn-outline-custom:hover { background: rgba(255,255,255,0.15); }
+  .btn-danger-custom { background: #dc2626; color: #fff; padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; border: none; font-weight: 600; }
   .btn-add { background: #059669; color: #fff; }
   .btn-add:hover { background: #047857; }
 
+  /* Summary Cards */
   .summary-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px;
-    margin-bottom: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
   }
   .stat-card {
     background: var(--card);
-    padding: 16px;
-    border-radius: 10px;
+    padding: clamp(12px, 2vw, 18px);
+    border-radius: 12px;
     border: 1px solid var(--border);
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
   }
-  .stat-card .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
-  .stat-card .val { font-size: 1.6rem; font-weight: 700; margin-top: 4px; color: var(--navy); }
-  .stat-card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .stat-card .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
+  .stat-card .val { font-size: clamp(1.25rem, 2.5vw, 1.7rem); font-weight: 700; margin-top: 4px; color: var(--navy); }
+  .stat-card .sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
 
+  /* Charts */
   .charts-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 16px;
-    margin-bottom: 18px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
   }
-  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
-  .card {
+  @media (max-width: 960px) {
+    .charts-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  .panel-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
+    border-radius: 12px;
+    padding: clamp(12px, 2vw, 18px);
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    min-width: 0;
   }
-  .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
-  .chart-wrap { width: 100%; overflow-x: auto; }
-  svg { display: block; }
-
-  .filter-bar {
+  .panel-card h2 {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    margin: 0 0 12px;
+    color: var(--navy);
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    justify-content: space-between;
     align-items: center;
+    gap: 6px;
+  }
+  .chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .chart-wrap svg { display: block; max-width: none; }
+  #categoryChart svg { width: 100%; max-width: 100%; height: auto; }
+
+  /* Filter Bar */
+  .filter-bar {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(150px, 1fr));
+    gap: 10px;
     margin-bottom: 12px;
   }
-  .filter-bar input, .filter-bar select {
-    padding: 8px 12px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 0.88rem;
+  @media (max-width: 768px) {
+    .filter-bar { grid-template-columns: 1fr; }
   }
-  .filter-bar input { flex: 1; min-width: 220px; }
+  .filter-bar input, .filter-bar select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    width: 100%;
+    background: #fff;
+  }
 
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-  table { width: 100%; border-collapse: collapse; min-width: 1420px; background: #fff; font-size: 0.84rem; }
-  th {
+  /* View Switcher for Mobile */
+  .view-toggle {
+    display: none;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 768px) {
+    .view-toggle { display: flex; }
+  }
+
+  /* Desktop Table */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table.pkg-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1320px;
+    background: #fff;
+    font-size: 0.84rem;
+  }
+  table.pkg-table th {
     background: var(--navy);
     color: #fff;
     padding: 10px 8px;
@@ -120,15 +213,93 @@
     font-weight: 600;
     position: sticky;
     top: 0;
+    z-index: 2;
+    white-space: nowrap;
   }
-  td { border-bottom: 1px solid var(--border); padding: 6px 8px; vertical-align: top; }
-  tr:hover td { background: #f8fafc; }
-  td[contenteditable="true"]:focus { outline: 2px solid var(--gold); background: #fffbeb; border-radius: 3px; }
+  table.pkg-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 7px 8px;
+    vertical-align: top;
+  }
+  table.pkg-table tr:hover td { background: #f8fafc; }
+  [contenteditable="true"]:focus {
+    outline: 2px solid var(--gold);
+    background: #fffbeb;
+    border-radius: 4px;
+  }
+
+  /* Mobile Card List */
+  .mobile-cards {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pkg-mobile-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .pkg-mobile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pkg-mobile-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .pkg-mobile-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .pkg-mobile-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+  }
+  .pkg-mobile-meta div {
+    background: #f8fafc;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #edf2f7;
+    word-break: break-word;
+  }
+  .pkg-mobile-desc {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+  .pkg-mobile-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    .table-wrap.force-hide { display: none; }
+    .mobile-cards.force-show { display: flex; }
+  }
+
   .veh-pill {
     display: inline-block;
     padding: 3px 8px;
     border-radius: 6px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     background: #eff6ff;
     color: #1e40af;
@@ -136,91 +307,81 @@
     white-space: nowrap;
   }
   select.cat-select {
-    padding: 3px 6px;
+    padding: 4px 6px;
     border-radius: 6px;
     border: 1px solid var(--border);
     font-size: 0.8rem;
     font-weight: 600;
+    background: #fff;
   }
-  .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.55;
+  }
   @media print {
-    .actions, .filter-bar, .no-print { display: none !important; }
+    .actions, .filter-bar, .no-print, .view-toggle, .navbar-toggler { display: none !important; }
     body { padding: 0; background: #fff; }
-    .card, .stat-card { box-shadow: none; break-inside: avoid; }
+    .panel-card, .stat-card { box-shadow: none; break-inside: avoid; }
+    .mobile-cards { display: none !important; }
+    .table-wrap { display: block !important; overflow: visible; }
   }
 </style>
 </head>
 <body>
 
-<div class="header">
- <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container">
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid px-1">
+      <a class="navbar-brand fw-bold" href="index.html">Nepal Yatra</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="nepalyatra-rate.html">Nepal Yatra Rate</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-    <a class="navbar-brand fw-bold" href="index.html">
-      Nepal Yatra
-    </a>
-
-    <button class="navbar-toggler" type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#mainNavbar"
-      aria-controls="mainNavbar"
-      aria-expanded="false"
-      aria-label="Toggle navigation">
-
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="mainNavbar">
-
-      <ul class="navbar-nav ms-auto">
-
-        <li class="nav-item">
-          <a class="nav-link" href="index.html">Home</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="nepalyatra-rate.html">
-            Nepal Yatra Rate
-          </a>
-        </li>
-
-      </ul>
-
+  <div class="header-body">
+    <div class="header-title">
+      <h1>Nepal Yatra – Offline Package &amp; Graph Manager (v3)</h1>
+      <p>www.NepalYatra.in &nbsp;|&nbsp; +91 7800090599 &nbsp;|&nbsp; Auto Vehicle Assignment by Members (Dzire / Ertiga / Innova / Tempo Traveller)</p>
+    </div>
+    <div class="actions">
+      <button class="btn-add" onclick="addPackage()">+ Add Package</button>
+      <button class="btn-light-custom" onclick="exportCSV()">Export CSV</button>
+      <button class="btn-outline-custom" onclick="exportJSON()">Backup JSON</button>
+      <button class="btn-outline-custom" onclick="document.getElementById('importFile').click()">Import JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+      <button class="btn-gold" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn-outline-custom" onclick="resetData()">Reset Default</button>
     </div>
   </div>
-</nav>
-  <div>
-    <h1>Nepal Yatra – Offline Package & Graph Manager (v2)</h1>
-    <p>www.NepalYatra.in &nbsp;|&nbsp; +91 7800090599 &nbsp;|&nbsp; Auto Vehicle Assignment by Members (Dzire / Ertiga / Innova / Tempo Traveller)</p>
-  </div>
-  <div class="actions">
-    <button class="btn-add" onclick="addPackage()">+ Add Package</button>
-    <button class="btn-light" onclick="exportCSV()">Export CSV</button>
-    <button class="btn-outline" onclick="exportJSON()">Backup JSON</button>
-    <button class="btn-outline" onclick="document.getElementById('importFile').click()">Import JSON</button>
-    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
-    <button class="btn-gold" onclick="window.print()">Print / Save PDF</button>
-    <button class="btn-outline" onclick="resetData()">Reset Default</button>
-  </div>
-</div>
+</header>
 
-<div class="summary-grid" id="summaryGrid"></div>
+<section class="summary-grid" id="summaryGrid"></section>
 
-<div class="charts-grid">
-  <div class="card">
+<section class="charts-grid">
+  <div class="panel-card">
     <h2>
       <span>Package Price Comparison (₹ / Person)</span>
-      <span style="font-size:0.78rem;font-weight:500;color:#64748b;">Updates live as you edit</span>
+      <small class="text-muted fw-normal">Updates live as you edit</small>
     </h2>
     <div class="chart-wrap" id="priceChart"></div>
   </div>
-  <div class="card">
-    <h2>Category Summary (Avg Price & Count)</h2>
+  <div class="panel-card">
+    <h2>Category Summary (Avg Price &amp; Count)</h2>
     <div class="chart-wrap" id="categoryChart"></div>
   </div>
-</div>
+</section>
 
-<div class="card">
+<section class="panel-card">
   <div class="filter-bar">
     <input type="text" id="searchInput" placeholder="Search package, destination, vehicle, members, pickup, drop..." oninput="renderTable()">
     <select id="catFilter" onchange="renderTable()">
@@ -237,305 +398,46 @@
     </select>
   </div>
 
-  <div class="table-wrap">
-    <table>
+  <div class="view-toggle no-print">
+    <button type="button" class="btn btn-sm btn-dark flex-fill" id="btnCardView" onclick="setMobileView('cards')">Cards View</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary flex-fill" id="btnTableView" onclick="setMobileView('table')">Table View</button>
+  </div>
+
+  <div class="table-wrap force-hide" id="desktopTableWrap">
+    <table class="pkg-table">
       <thead>
         <tr>
-          <th style="width:40px">#</th>
-          <th style="width:155px">Package Name</th>
-          <th style="width:90px">Category</th>
-          <th style="width:72px">Members</th>
-          <th style="width:130px">Vehicle (Auto/Edit)</th>
-          <th style="width:105px">Start Point</th>
-          <th style="width:105px">Drop Point</th>
-          <th style="width:185px">Sightseeing Destinations</th>
-          <th style="width:185px">Package Includes</th>
-          <th style="width:105px">Distance / Time</th>
-          <th style="width:90px">Price / Person (₹)</th>
-          <th style="width:80px">Duration</th>
-          <th style="width:125px">Remarks</th>
-          <th class="no-print" style="width:55px">Action</th>
+          <th>#</th>
+          <th>Package Name</th>
+          <th>Category</th>
+          <th>Members</th>
+          <th>Vehicle (Auto/Edit)</th>
+          <th>Start Point</th>
+          <th>Drop Point</th>
+          <th>Sightseeing Destinations</th>
+          <th>Package Includes</th>
+          <th>Distance / Time</th>
+          <th>Price / Person (₹)</th>
+          <th>Duration</th>
+          <th>Remarks</th>
+          <th class="no-print">Action</th>
         </tr>
       </thead>
       <tbody id="tableBody"></tbody>
     </table>
   </div>
- <!-- NEPAL YATRA FOOTER START -->
 
-<footer class="bg-dark text-white mt-5">
+  <div class="mobile-cards force-show" id="mobileCardsWrap"></div>
 
-  <div class="container-fluid px-4 px-lg-5 py-5">
-
-    <div class="row g-4">
-
-      <!-- COMPANY -->
-      <div class="col-12 col-md-6 col-lg-3">
-
-        <h3 class="fw-bold text-warning">
-          🇳🇵 NepalYatra.in
-        </h3>
-
-        <p class="text-white-50 small">
-          Your Journey, Our Responsibility!
-        </p>
-
-        <p class="text-white-50 small">
-          Explore Nepal with our interactive destination
-          and tour package management system.
-        </p>
-
-        <span class="badge bg-warning text-dark">
-          50 Destinations
-        </span>
-
-        <span class="badge bg-danger">
-          30 Tour Packages
-        </span>
-
-        <span class="badge bg-success">
-          Live Rate Calculator
-        </span>
-
-      </div>
-
-      <!-- QUICK LINKS -->
-      <div class="col-6 col-md-6 col-lg-2">
-
-        <h6 class="text-warning fw-bold text-uppercase mb-3">
-          Quick Links
-        </h6>
-
-        <ul class="list-unstyled">
-
-          <li class="mb-2">
-            <a href="https://www.NepalYatra.in"
-               class="text-white-50 text-decoration-none">
-              Home
-            </a>
-          </li>
-
-          <li class="mb-2">
-            <a href="#tabDest"
-               onclick="switchTab('dest')"
-               class="text-white-50 text-decoration-none">
-              Destinations
-            </a>
-          </li>
-
-          <li class="mb-2">
-            <a href="#tabPkg"
-               onclick="switchTab('pkg')"
-               class="text-white-50 text-decoration-none">
-              Tour Packages
-            </a>
-          </li>
-
-          <li class="mb-2">
-            <a href="#tabDest"
-               onclick="switchTab('dest')"
-               class="text-white-50 text-decoration-none">
-              Rate Calculator
-            </a>
-          </li>
-
-          <li class="mb-2">
-            <a href="tel:+917800090599"
-               class="text-white-50 text-decoration-none">
-              Contact Us
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-      <!-- DESTINATIONS -->
-      <div class="col-6 col-md-6 col-lg-2">
-
-        <h6 class="text-warning fw-bold text-uppercase mb-3">
-          Popular Places
-        </h6>
-
-        <ul class="list-unstyled text-white-50 small">
-
-          <li class="mb-2">📍 Muktinath</li>
-          <li class="mb-2">📍 Kathmandu</li>
-          <li class="mb-2">📍 Pokhara</li>
-          <li class="mb-2">📍 Lumbini</li>
-          <li class="mb-2">📍 Pashupatinath</li>
-          <li class="mb-2">📍 Chitwan</li>
-
-        </ul>
-
-      </div>
-
-      <!-- SERVICES -->
-      <div class="col-12 col-md-6 col-lg-2">
-
-        <h6 class="text-warning fw-bold text-uppercase mb-3">
-          Our Services
-        </h6>
-
-        <ul class="list-unstyled text-white-50 small">
-
-          <li class="mb-2">🚗 Private Vehicle</li>
-          <li class="mb-2">🚌 Group Tours</li>
-          <li class="mb-2">🏨 Hotel Packages</li>
-          <li class="mb-2">🛕 Religious Tours</li>
-          <li class="mb-2">🏔️ Sightseeing</li>
-          <li class="mb-2">📊 Rate Calculator</li>
-
-        </ul>
-
-      </div>
-
-      <!-- CONTACT -->
-      <div class="col-12 col-md-6 col-lg-3">
-
-        <h6 class="text-warning fw-bold text-uppercase mb-3">
-          Contact & Booking
-        </h6>
-
-        <p class="text-white-50 small mb-2">
-          📍 Gorakhpur, Uttar Pradesh, India
-        </p>
-
-        <p class="mb-2">
-          <a href="tel:+917800090599"
-             class="text-white text-decoration-none fw-bold">
-            📞 +91 78000 90599
-          </a>
-        </p>
-
-        <p class="mb-3">
-          <a href="https://www.NepalYatra.in"
-             class="text-white-50 text-decoration-none">
-            🌐 www.NepalYatra.in
-          </a>
-        </p>
-
-        <div class="d-grid gap-2">
-
-          <a href="tel:+917800090599"
-             class="btn btn-warning fw-bold">
-            📞 Call for Booking
-          </a>
-
-          <a href="https://wa.me/917800090599"
-             target="_blank"
-             rel="noopener"
-             class="btn btn-success fw-bold">
-            WhatsApp Enquiry
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- INFO STRIP -->
-    <div class="border-top border-secondary mt-4 pt-4">
-
-      <div class="row g-3 text-center">
-
-        <div class="col-6 col-lg-3">
-          <div class="bg-secondary bg-opacity-25 rounded p-3">
-            <div class="fs-4">📍</div>
-            <div class="fw-bold text-warning">50 Destinations</div>
-            <small class="text-white-50">
-              Explore Nepal
-            </small>
-          </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-          <div class="bg-secondary bg-opacity-25 rounded p-3">
-            <div class="fs-4">📦</div>
-            <div class="fw-bold text-warning">30 Packages</div>
-            <small class="text-white-50">
-              Basic to Premium
-            </small>
-          </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-          <div class="bg-secondary bg-opacity-25 rounded p-3">
-            <div class="fs-4">🚘</div>
-            <div class="fw-bold text-warning">Vehicle Options</div>
-            <small class="text-white-50">
-              Dzire, Ertiga, Innova & Tempo
-            </small>
-          </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-          <div class="bg-secondary bg-opacity-25 rounded p-3">
-            <div class="fs-4">📊</div>
-            <div class="fw-bold text-warning">Live Calculator</div>
-            <small class="text-white-50">
-              Interactive Rate Manager
-            </small>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- DISCLAIMER -->
-    <div class="alert alert-secondary bg-opacity-25 mt-4 mb-0 small">
-
-      <strong>Note:</strong>
-      Package prices, distances and vehicle rates are
-      indicative and may change. Please confirm all
-      details before booking.
-
-    </div>
-
+  <div class="note">
+    <b>Auto Vehicle Rule (मेंबर के हिसाब से गाड़ी):</b>
+    1–4 Members → <b>Maruti Dzire</b> &nbsp;|&nbsp;
+    5–7 Members → <b>Ertiga</b> &nbsp;|&nbsp;
+    8–10 Members → <b>Innova / Ertiga</b> &nbsp;|&nbsp;
+    11–26+ Members → <b>Tempo Traveller</b>.<br>
+    Tip: <b>Members</b> में संख्या बदलें (जैसे 2, 6 या 20) — <b>Vehicle</b> अपने आप अपडेट हो जाएगा। किसी भी फ़ील्ड पर क्लिक करके सीधे एडिट करें।
   </div>
-
-  <!-- COPYRIGHT -->
-  <div class="bg-black py-3 border-top border-secondary">
-
-    <div class="container-fluid px-4 px-lg-5">
-
-      <div class="row align-items-center g-2">
-
-        <div class="col-md-6 text-center text-md-start">
-
-          <small class="text-white-50">
-            © 2026–2027
-            <strong class="text-warning">
-              NepalYatra.in
-            </strong>
-            | All Rights Reserved.
-          </small>
-
-        </div>
-
-        <div class="col-md-6 text-center text-md-end">
-
-          <small class="text-white-50">
-            Designed & Managed by
-            <span class="text-warning fw-bold">
-              NepalYatra.in
-            </span>
-            | Made in India 🇮🇳
-          </small>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</footer>
-
-<!-- NEPAL YATRA FOOTER END -->
-</div>
+</section>
 
 <script>
 function getVehicleByMembers(m) {
@@ -547,7 +449,6 @@ function getVehicleByMembers(m) {
 }
 
 const DEFAULT_DATA = [
-  // 10 BASIC PACKAGES
   { id:1, name:"Lumbini Express", category:"Basic", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bhairahawa, Lumbini, Lumbini Monastic Zone, Tilaurakot", includes:"Budget Hotel, Breakfast & Dinner", distance:"250 km / 6 hrs", price:3500, duration:"1N / 2D", remarks:"Min. group basis" },
   { id:2, name:"Lumbini – Pokhara – Manakamana", category:"Basic", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Phewa Lake, Manakamana Temple", includes:"Budget Hotel, Breakfast & Dinner", distance:"680 km / 18 hrs", price:3500, duration:"2N / 3D", remarks:"Cable car ticket extra" },
   { id:3, name:"Pokhara Lake City Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Phewa Lake, Davis Falls, Gupteshwor Cave, Bindhyabasini", includes:"Budget Hotel, Breakfast & Dinner", distance:"650 km / 16 hrs", price:4999, duration:"2N / 3D", remarks:"Standard AC vehicle" },
@@ -558,8 +459,6 @@ const DEFAULT_DATA = [
   { id:8, name:"Janakpur Dham Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Dharan, Koshi Tappu", includes:"Budget Hotel, Breakfast & Dinner", distance:"640 km / 15 hrs", price:6999, duration:"3N / 4D", remarks:"Spiritual east tour" },
   { id:9, name:"Nepal Classic Basic", category:"Basic", members:20, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Kathmandu, Chitwan, Manakamana", includes:"Budget Hotel, Breakfast & Dinner", distance:"1050 km / 28 hrs", price:8500, duration:"5N / 6D", remarks:"Min. 12 persons" },
   { id:10, name:"Grand Nepal Budget", category:"Basic", members:20, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Sarangkot, Kathmandu, Nagarkot, Chitwan, Janakpur", includes:"Budget Hotel, Breakfast & Dinner", distance:"1280 km / 34 hrs", price:12500, duration:"7N / 8D", remarks:"Budget group special" },
-
-  // 10 STANDARD PACKAGES
   { id:11, name:"New Year Special Standard", category:"Standard", members:7, vehicle:"Ertiga", start:"Gorakhpur Rly Stn", drop:"Gorakhpur Rly Stn", destinations:"Pokhara, Kathmandu, Chitwan, Pashupatinath, Boudhanath, Phewa Lake", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"980 km / 26 hrs", price:14499, duration:"5N / 6D", remarks:"Ertiga (7+) / Tempo / Innova" },
   { id:12, name:"Pokhara Scenic Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Sarangkot, World Peace Pagoda, Begnas Lake, Rupa Lake, Pumdikot", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"690 km / 17 hrs", price:9999, duration:"3N / 4D", remarks:"Family favorite" },
   { id:13, name:"Kathmandu Valley Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Patan Durbar Sq., Bhaktapur Durbar Sq., Garden of Dreams, Chandragiri Hills", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"810 km / 21 hrs", price:11499, duration:"3N / 4D", remarks:"All valley highlights" },
@@ -570,8 +469,6 @@ const DEFAULT_DATA = [
   { id:18, name:"Bardia – Lumbini Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Tilaurakot, Bardia National Park", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"720 km / 18 hrs", price:13999, duration:"4N / 5D", remarks:"West Nepal wildlife" },
   { id:19, name:"Eastern Nepal Standard", category:"Standard", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Halesi Mahadev, Dharan, Koshi Tappu", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"940 km / 24 hrs", price:14999, duration:"5N / 6D", remarks:"Temple & wetland tour" },
   { id:20, name:"Complete Nepal Standard", category:"Standard", members:20, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Manakamana, Kathmandu, Nagarkot, Chitwan", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"1120 km / 30 hrs", price:16499, duration:"6N / 7D", remarks:"Best value family plan" },
-
-  // 10 PREMIUM PACKAGES
   { id:21, name:"2-Member Luxury Private", category:"Premium", members:2, vehicle:"Maruti Dzire", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan (Private Sightseeing)", includes:"4★/5★ Hotel, All Meals, Private Maruti Dzire", distance:"980 km / 26 hrs", price:27500, duration:"5N / 6D", remarks:"₹55,000 Total for 2" },
   { id:22, name:"Luxury Golden Triangle", category:"Premium", members:8, vehicle:"Innova", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan National Park, Sarangkot", includes:"4★/5★ Resort, Multi-Cuisine Meals, SUV & Guide", distance:"980 km / 26 hrs", price:19999, duration:"5N / 6D", remarks:"VIP darshan & safari" },
   { id:23, name:"Muktinath – Jomsom Premium", category:"Premium", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Jomsom, Muktinath, Bindhyabasini, Phewa Lake", includes:"4★ Hotel, All Meals, SUV / Flight Assist", distance:"1180 km / 32 hrs", price:24999, duration:"5N / 6D", remarks:"Permits extra if flight" },
@@ -596,6 +493,28 @@ function saveData() {
   localStorage.setItem('nepalYatraPackagesV2', JSON.stringify(packages));
 }
 
+function setMobileView(mode) {
+  const tbl = document.getElementById('desktopTableWrap');
+  const cards = document.getElementById('mobileCardsWrap');
+  const btnC = document.getElementById('btnCardView');
+  const btnT = document.getElementById('btnTableView');
+  if (mode === 'table') {
+    tbl.classList.remove('force-hide');
+    tbl.style.display = 'block';
+    cards.classList.remove('force-show');
+    cards.style.display = 'none';
+    btnT.className = 'btn btn-sm btn-dark flex-fill';
+    btnC.className = 'btn btn-sm btn-outline-secondary flex-fill';
+  } else {
+    tbl.style.display = '';
+    cards.style.display = '';
+    tbl.classList.add('force-hide');
+    cards.classList.add('force-show');
+    btnC.className = 'btn btn-sm btn-dark flex-fill';
+    btnT.className = 'btn btn-sm btn-outline-secondary flex-fill';
+  }
+}
+
 function updateField(idx, field, val) {
   if (field === 'price' || field === 'id') {
     const num = parseFloat(String(val).replace(/[^0-9.]/g, ''));
@@ -618,19 +537,10 @@ function updateField(idx, field, val) {
 function addPackage() {
   const nextId = packages.length ? Math.max(...packages.map(p => Number(p.id) || 0)) + 1 : 1;
   packages.push({
-    id: nextId,
-    name: "New Nepal Package",
-    category: "Standard",
-    members: 6,
-    vehicle: "Ertiga",
-    start: "Gorakhpur",
-    drop: "Gorakhpur",
-    destinations: "Pokhara, Kathmandu",
-    includes: "3-Star Hotel, Breakfast & Dinner",
-    distance: "650 km / 16 hrs",
-    price: 12000,
-    duration: "3N / 4D",
-    remarks: "Custom package"
+    id: nextId, name: "New Nepal Package", category: "Standard", members: 6,
+    vehicle: "Ertiga", start: "Gorakhpur", drop: "Gorakhpur",
+    destinations: "Pokhara, Kathmandu", includes: "3-Star Hotel, Breakfast & Dinner",
+    distance: "650 km / 16 hrs", price: 12000, duration: "3N / 4D", remarks: "Custom package"
   });
   saveData();
   renderAll();
@@ -689,7 +599,7 @@ function renderCharts() {
   const maxPrice = Math.max(1000, ...list.map(p => Number(p.price) || 0));
 
   const barW = 24, gap = 10, padL = 55, padB = 45, padT = 20, h = 230;
-  const w = Math.max(580, padL + list.length * (barW + gap) + 20);
+  const w = Math.max(520, padL + list.length * (barW + gap) + 20);
   const colors = { Basic: '#1d4ed8', Standard: '#b91c1c', Premium: '#b45309' };
 
   let bars = '';
@@ -721,24 +631,26 @@ function renderCharts() {
     return { cat: c, count: items.length, avg, color: colors[c] };
   });
   const maxAvg = Math.max(1000, ...cStats.map(s => s.avg));
-  const cw = 320, ch = 230, cPadL = 70, cPadR = 65;
+  const cw = 320, ch = 230, cPadL = 72, cPadR = 68;
   let cSvg = '';
   cStats.forEach((s, idx) => {
     const y = 30 + idx * 62;
     const bw = Math.max(4, (cw - cPadL - cPadR) * (s.avg / maxAvg));
-    cSvg += `<text x="8" y="${y + 18}" font-size="12" font-weight="700" fill="${s.color}">${s.cat}</text>`;
-    cSvg += `<text x="8" y="${y + 33}" font-size="10" fill="#64748b">${s.count} pkgs</text>`;
-    cSvg += `<rect x="${cPadL}" y="${y + 6}" width="${bw}" height="24" rx="4" fill="${s.color}" opacity="0.9" />`;
+    cSvg += `<text x="6" y="${y + 18}" font-size="12" font-weight="700" fill="${s.color}">${s.cat}</text>`;
+    cSvg += `<text x="6" y="${y + 33}" font-size="10" fill="#64748b">${s.count} pkgs</text>`;
+    cSvg += `<rect x="${cPadL}" y="${y + 6}" width="${bw}" height="24" rx="4" fill="${s.color}" opacity="0.92" />`;
     cSvg += `<text x="${cPadL + bw + 6}" y="${y + 22}" font-size="11" font-weight="700" fill="#1e293b">₹${s.avg.toLocaleString('en-IN')}</text>`;
   });
-  document.getElementById('categoryChart').innerHTML = `<svg width="100%" height="${ch}" viewBox="0 0 ${cw} ${ch}">${cSvg}</svg>`;
+  document.getElementById('categoryChart').innerHTML = `<svg viewBox="0 0 ${cw} ${ch}">${cSvg}</svg>`;
 }
 
 function renderTable() {
   const q = document.getElementById('searchInput').value.toLowerCase();
   const cat = document.getElementById('catFilter').value;
   const tbody = document.getElementById('tableBody');
+  const cardsWrap = document.getElementById('mobileCardsWrap');
   tbody.innerHTML = '';
+  cardsWrap.innerHTML = '';
 
   packages.forEach((p, idx) => {
     if (cat !== 'All' && p.category !== cat) return;
@@ -766,9 +678,39 @@ function renderTable() {
       <td contenteditable="true" onblur="updateField(${idx}, 'price', this.innerText)">${p.price}</td>
       <td contenteditable="true" onblur="updateField(${idx}, 'duration', this.innerText)">${p.duration}</td>
       <td contenteditable="true" onblur="updateField(${idx}, 'remarks', this.innerText)">${p.remarks}</td>
-      <td class="no-print"><button class="btn-danger" onclick="deletePackage(${idx})">Del</button></td>
+      <td class="no-print"><button class="btn-danger-custom" onclick="deletePackage(${idx})">Del</button></td>
     `;
     tbody.appendChild(tr);
+
+    const card = document.createElement('div');
+    card.className = 'pkg-mobile-card';
+    card.innerHTML = `
+      <div class="pkg-mobile-top">
+        <div class="pkg-mobile-title">#${p.id} · <span contenteditable="true" onblur="updateField(${idx}, 'name', this.innerText)">${p.name}</span></div>
+        <div class="pkg-mobile-price">₹<span contenteditable="true" onblur="updateField(${idx}, 'price', this.innerText)">${p.price}</span></div>
+      </div>
+      <div class="pkg-mobile-meta">
+        <div><b>Category:</b>
+          <select class="cat-select" onchange="updateField(${idx}, 'category', this.value); renderAll();">
+            <option value="Basic" ${p.category==='Basic'?'selected':''}>Basic</option>
+            <option value="Standard" ${p.category==='Standard'?'selected':''}>Standard</option>
+            <option value="Premium" ${p.category==='Premium'?'selected':''}>Premium</option>
+          </select>
+        </div>
+        <div><b>Members:</b> <span contenteditable="true" onblur="updateField(${idx}, 'members', this.innerText)">${p.members}</span></div>
+        <div><b>Vehicle:</b> <span class="veh-pill">${p.vehicle}</span></div>
+        <div><b>Duration:</b> <span contenteditable="true" onblur="updateField(${idx}, 'duration', this.innerText)">${p.duration}</span></div>
+        <div><b>Route:</b> ${p.start} → ${p.drop}</div>
+        <div><b>Dist:</b> ${p.distance}</div>
+      </div>
+      <div class="pkg-mobile-desc"><b>Sightseeing:</b> <span contenteditable="true" onblur="updateField(${idx}, 'destinations', this.innerText)">${p.destinations}</span></div>
+      <div class="pkg-mobile-desc"><b>Includes:</b> <span contenteditable="true" onblur="updateField(${idx}, 'includes', this.innerText)">${p.includes}</span></div>
+      <div class="pkg-mobile-footer">
+        <span>${p.remarks || 'No remarks'}</span>
+        <button class="btn-danger-custom no-print" onclick="deletePackage(${idx})">Delete</button>
+      </div>
+    `;
+    cardsWrap.appendChild(card);
   });
 }
 
@@ -779,7 +721,7 @@ function exportCSV() {
   const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'Nepal_Yatra_Packages_v2.csv';
+  a.download = 'Nepal_Yatra_Packages_v3.csv';
   a.click();
 }
 
@@ -787,7 +729,7 @@ function exportJSON() {
   const blob = new Blob([JSON.stringify(packages, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'Nepal_Yatra_Backup_v2.json';
+  a.download = 'Nepal_Yatra_Backup_v3.json';
   a.click();
 }
 
