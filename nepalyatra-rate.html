@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepal Yatra – Master Editable Rate & Package Manager (v3 Offline)</title>
+<style>
+  :root {
+    --primary: #991b1b;
+    --primary-dark: #7f1d1d;
+    --gold: #d97706;
+    --navy: #0f172a;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --muted: #64748b;
+    --dzire: #1d4ed8;
+    --ertiga: #b91c1c;
+    --tempo: #b45309;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 14px; }
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 16px 22px;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  .header h1 { font-size: 1.4rem; letter-spacing: 0.2px; }
+  .header p { font-size: 0.86rem; color: #fde68a; margin-top: 4px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 13px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: 0.15s;
+  }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: #b45309; }
+  .btn-light { background: #fff; color: var(--navy); }
+  .btn-light:hover { background: #e2e8f0; }
+  .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.55); color: #fff; }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); }
+  .btn-danger { background: #dc2626; color: #fff; padding: 4px 8px; font-size: 0.75rem; }
+  .btn-add { background: #059669; color: #fff; }
+  .btn-add:hover { background: #047857; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(153,27,27,0.3); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card h2 { font-size: 1rem; margin-bottom: 10px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .rate-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.86rem;
+  }
+  .rate-bar label { font-weight: 600; color: #92400e; display: flex; align-items: center; gap: 6px; }
+  .rate-bar input {
+    width: 68px;
+    padding: 4px 6px;
+    border: 1px solid #d97706;
+    border-radius: 4px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--card);
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .stat-card .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  .stat-card .val { font-size: 1.45rem; font-weight: 700; margin-top: 3px; color: var(--navy); }
+  .stat-card .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  svg { display: block; }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .filter-bar input, .filter-bar select {
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.86rem;
+  }
+  .filter-bar input { flex: 1; min-width: 210px; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; min-width: 1050px; background: #fff; font-size: 0.83rem; }
+  th {
+    background: var(--navy);
+    color: #fff;
+    padding: 9px 8px;
+    text-align: left;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+  }
+  td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; vertical-align: middle; }
+  tr:hover td { background: #f8fafc; }
+  td[contenteditable="true"]:focus { outline: 2px solid var(--gold); background: #fffbeb; border-radius: 3px; }
+  .num-cell { font-weight: 600; }
+  .dzire-text { color: var(--dzire); }
+  .ertiga-text { color: var(--ertiga); }
+  .tempo-text { color: var(--tempo); }
+  .hidden { display: none; }
+  .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  @media print {
+    .actions, .filter-bar, .no-print, .tabs { display: none !important; }
+    body { padding: 0; background: #fff; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Nepal Yatra – Master Editable Rate & Package Manager (v3)</h1>
+    <p>www.NepalYatra.in &nbsp;|&nbsp; +91 7800090599 &nbsp;|&nbsp; Gorakhpur Railway Station (Gate No. 1) से नेपाल के 50 पर्यटन स्थल & 30 पैकेज</p>
+  </div>
+  <div class="actions">
+    <button class="btn-add" onclick="addCurrentItem()">+ Add Row</button>
+    <button class="btn-light" onclick="exportCSV()">Export CSV</button>
+    <button class="btn-outline" onclick="exportJSON()">Backup JSON</button>
+    <button class="btn-outline" onclick="document.getElementById('importFile').click()">Import JSON</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+    <button class="btn-gold" onclick="window.print()">Print / Save PDF</button>
+    <button class="btn-outline" onclick="resetAllData()">Reset Default</button>
+  </div>
+</div>
+
+<div class="tabs no-print">
+  <button class="tab-btn active" id="tabBtnDest" onclick="switchTab('dest')">📍 50 Destinations & Vehicle Rates</button>
+  <button class="tab-btn" id="tabBtnPkg" onclick="switchTab('pkg')">📦 30 Tour Packages (Basic / Standard / Premium)</button>
+</div>
+
+<!-- TAB 1: 50 DESTINATIONS -->
+<div id="tabDest">
+  <div class="rate-bar no-print">
+    <span><b>⚡ Auto-Rate Calculator:</b></span>
+    <label>Dzire ₹ <input type="number" id="rDzireAmt" value="200"> / <input type="number" id="rDzireKm" value="12"> km</label>
+    <label>Ertiga/Innova ₹ <input type="number" id="rErtigaAmt" value="200"> / <input type="number" id="rErtigaKm" value="7"> km</label>
+    <label>Tempo ₹ <input type="number" id="rTempoAmt" value="200"> / <input type="number" id="rTempoKm" value="7"> km</label>
+    <button class="btn-gold" onclick="recalcAllDestPrices()">Recalculate All 50 Prices</button>
+  </div>
+
+  <div class="summary-grid" id="destSummary"></div>
+
+  <div class="card">
+    <h2>
+      <span>Destination Price Comparison Graph (₹) — Dzire vs Ertiga/Innova vs Tempo</span>
+      <span style="font-size:0.78rem;color:#64748b;">Shows live updates from table edits</span>
+    </h2>
+    <div class="chart-wrap" id="destChart"></div>
+  </div>
+
+  <div class="card">
+    <div class="filter-bar">
+      <input type="text" id="destSearch" placeholder="Search destination, pickup, drop, distance..." oninput="renderDestTable()">
+      <select id="destRange" onchange="renderDestChart()">
+        <option value="1-25">Graph: Dest 1 – 25</option>
+        <option value="26-50">Graph: Dest 26 – 50</option>
+        <option value="all">Graph: All 50</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:45px">क्र.</th>
+            <th style="width:230px">पर्यटन स्थल (Destination)</th>
+            <th style="width:120px">Pickup Point</th>
+            <th style="width:120px">Drop Point</th>
+            <th style="width:85px">दूरी (km)</th>
+            <th style="width:105px">Dzire / Maruti (₹)</th>
+            <th style="width:105px">Ertiga / Innova (₹)</th>
+            <th style="width:110px">Tempo Traveller (₹)</th>
+            <th style="width:90px">Duration</th>
+            <th style="width:130px">Remarks</th>
+            <th class="no-print" style="width:55px">Del</th>
+          </tr>
+        </thead>
+        <tbody id="destTableBody"></tbody>
+      </table>
+    </div>
+    <div class="note">Tip: आप किसी भी सेल पर क्लिक करके <b>Destination, Pickup, Drop, Distance (km), Dzire/Ertiga/Tempo Price, Duration</b> या <b>Remarks</b> सीधे बदल सकते हैं। सभी बदलाव अपने आप सेव (`localStorage`) होते हैं और ग्राफ़ तुरंत अपडेट होता है।</div>
+  </div>
+</div>
+
+<!-- TAB 2: 30 PACKAGES -->
+<div id="tabPkg" class="hidden">
+  <div class="summary-grid" id="pkgSummary"></div>
+
+  <div class="card">
+    <h2>
+      <span>Package Price Comparison (₹ / Person)</span>
+      <select id="pkgChartCat" onchange="renderPkgChart()" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:0.82rem;">
+        <option value="All">All Packages</option>
+        <option value="Basic">Basic Only</option>
+        <option value="Standard">Standard Only</option>
+        <option value="Premium">Premium Only</option>
+      </select>
+    </h2>
+    <div class="chart-wrap" id="pkgChart"></div>
+  </div>
+
+  <div class="card">
+    <div class="filter-bar">
+      <input type="text" id="pkgSearch" placeholder="Search package, destination, vehicle, members, pickup, drop..." oninput="renderPkgTable()">
+      <select id="pkgCatFilter" onchange="renderPkgTable()">
+        <option value="All">All Categories (30)</option>
+        <option value="Basic">Basic Packages</option>
+        <option value="Standard">Standard Packages</option>
+        <option value="Premium">Premium Packages</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table style="min-width:1360px;">
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th style="width:160px">Package Name</th>
+            <th style="width:90px">Category</th>
+            <th style="width:70px">Members</th>
+            <th style="width:125px">Vehicle (Auto/Edit)</th>
+            <th style="width:105px">Pickup Point</th>
+            <th style="width:105px">Drop Point</th>
+            <th style="width:180px">Sightseeing Destinations</th>
+            <th style="width:180px">Package Includes</th>
+            <th style="width:105px">Distance / Time</th>
+            <th style="width:90px">Price / Person (₹)</th>
+            <th style="width:80px">Duration</th>
+            <th style="width:120px">Remarks</th>
+            <th class="no-print" style="width:55px">Del</th>
+          </tr>
+        </thead>
+        <tbody id="pkgTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_DESTINATIONS = [
+  {id:1, name:"Bhairahawa (सीमा शहर, शॉपिंग)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:100, dzire:1667, ertiga:2860, tempo:2860, duration:"1 Day", remarks:"Border town"},
+  {id:2, name:"Lumbini (जन्मस्थली, मायादेवी मंदिर)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:125, dzire:2083, ertiga:3570, tempo:3570, duration:"1 Day", remarks:"UNESCO site"},
+  {id:3, name:"Lumbini Monastic Zone (बौद्ध मठ)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:126, dzire:2100, ertiga:3600, tempo:3600, duration:"1 Day", remarks:""},
+  {id:4, name:"Ramgram Stupa (पवित्र स्तूप)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:145, dzire:2417, ertiga:4140, tempo:4140, duration:"1 Day", remarks:""},
+  {id:5, name:"Tilaurakot (Kapilvastu)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:155, dzire:2583, ertiga:4430, tempo:4430, duration:"1 Day", remarks:""},
+  {id:6, name:"Butwal (हिल गेटवे, मार्केट)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:130, dzire:2167, ertiga:3710, tempo:3710, duration:"1 Day", remarks:""},
+  {id:7, name:"Tansen (Palpa) (श्रीनगर हिल)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:190, dzire:3167, ertiga:5430, tempo:5430, duration:"1N/2D", remarks:""},
+  {id:8, name:"Sauraha (Chitwan) (सफारी)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:240, dzire:4000, ertiga:6860, tempo:6860, duration:"1N/2D", remarks:"Safari entry extra"},
+  {id:9, name:"Chitwan National Park (गैंडा, बाघ)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:245, dzire:4083, ertiga:7000, tempo:7000, duration:"1N/2D", remarks:"Jeep safari extra"},
+  {id:10, name:"Devghat (पवित्र संगम)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:255, dzire:4250, ertiga:7290, tempo:7290, duration:"1N/2D", remarks:""},
+  {id:11, name:"Bandipur (हेरिटेज गांव)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:270, dzire:4500, ertiga:7710, tempo:7710, duration:"2N/3D", remarks:""},
+  {id:12, name:"Manakamana Temple (केबल कार)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:275, dzire:4583, ertiga:7860, tempo:7860, duration:"1N/2D", remarks:"Cable car extra"},
+  {id:13, name:"Gorkha Palace (ऐतिहासिक किला)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:285, dzire:4750, ertiga:8140, tempo:8140, duration:"2N/3D", remarks:""},
+  {id:14, name:"Pokhara (लेक सिटी)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:310, dzire:5167, ertiga:8860, tempo:8860, duration:"2N/3D", remarks:"Most popular"},
+  {id:15, name:"Phewa Lake (बोटिंग)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:311, dzire:5183, ertiga:8890, tempo:8890, duration:"2N/3D", remarks:""},
+  {id:16, name:"Davis Falls (झरना)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:313, dzire:5217, ertiga:8940, tempo:8940, duration:"2N/3D", remarks:""},
+  {id:17, name:"Gupteshwor Mahadev Cave", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:313, dzire:5217, ertiga:8940, tempo:8940, duration:"2N/3D", remarks:""},
+  {id:18, name:"World Peace Pagoda (शांति स्तूप)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:315, dzire:5250, ertiga:9000, tempo:9000, duration:"2N/3D", remarks:""},
+  {id:19, name:"Sarangkot (हिमालय व्यू)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:320, dzire:5333, ertiga:9140, tempo:9140, duration:"2N/3D", remarks:"Sunrise view"},
+  {id:20, name:"Begnas Lake (बोटिंग)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:326, dzire:5433, ertiga:9310, tempo:9310, duration:"2N/3D", remarks:""},
+  {id:21, name:"Rupa Lake (प्राकृतिक झील)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:328, dzire:5470, ertiga:9370, tempo:9370, duration:"2N/3D", remarks:""},
+  {id:22, name:"Pumdikot Shiva Statue", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:318, dzire:5300, ertiga:9090, tempo:9090, duration:"2N/3D", remarks:""},
+  {id:23, name:"Bindhyabasini Temple", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:312, dzire:5200, ertiga:8910, tempo:8910, duration:"2N/3D", remarks:""},
+  {id:24, name:"Mahendra Cave (गुफा)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:316, dzire:5267, ertiga:9030, tempo:9030, duration:"2N/3D", remarks:""},
+  {id:25, name:"Bat Cave (चमगादड़ गुफा)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:317, dzire:5280, ertiga:9060, tempo:9060, duration:"2N/3D", remarks:""},
+  {id:26, name:"Kathmandu (दरबार, मंदिर)", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:375, dzire:6250, ertiga:10710, tempo:10710, duration:"3N/4D", remarks:"Capital city"},
+  {id:27, name:"Pashupatinath Temple", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:379, dzire:6320, ertiga:10830, tempo:10830, duration:"3N/4D", remarks:""},
+  {id:28, name:"Swayambhunath Stupa", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:378, dzire:6300, ertiga:10800, tempo:10800, duration:"3N/4D", remarks:""},
+  {id:29, name:"Boudhanath Stupa", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:380, dzire:6330, ertiga:10860, tempo:10860, duration:"3N/4D", remarks:""},
+  {id:30, name:"Patan Durbar Square", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:382, dzire:6370, ertiga:10910, tempo:10910, duration:"3N/4D", remarks:""},
+  {id:31, name:"Bhaktapur Durbar Sq.", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:390, dzire:6500, ertiga:11140, tempo:11140, duration:"3N/4D", remarks:""},
+  {id:32, name:"Kathmandu Durbar Sq.", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:376, dzire:6270, ertiga:10740, tempo:10740, duration:"3N/4D", remarks:""},
+  {id:33, name:"Garden of Dreams", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:376, dzire:6270, ertiga:10740, tempo:10740, duration:"3N/4D", remarks:""},
+  {id:34, name:"Chandragiri Hills", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:390, dzire:6500, ertiga:11140, tempo:11140, duration:"3N/4D", remarks:"Cable car extra"},
+  {id:35, name:"Shivapuri National Park", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:392, dzire:6530, ertiga:11200, tempo:11200, duration:"3N/4D", remarks:""},
+  {id:36, name:"Nagarkot", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:405, dzire:6750, ertiga:11570, tempo:11570, duration:"4N/5D", remarks:"Sunrise view"},
+  {id:37, name:"Dhulikhel", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:405, dzire:6750, ertiga:11570, tempo:12570, duration:"4N/5D", remarks:"Check tempo rate"},
+  {id:38, name:"Namo Buddha", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:420, dzire:7000, ertiga:12000, tempo:12000, duration:"4N/5D", remarks:""},
+  {id:39, name:"Kakani", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:400, dzire:6670, ertiga:11430, tempo:11430, duration:"4N/5D", remarks:""},
+  {id:40, name:"Kulekhani", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:355, dzire:5920, ertiga:10140, tempo:10140, duration:"3N/4D", remarks:""},
+  {id:41, name:"Janakpur", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:405, dzire:6750, ertiga:11570, tempo:11570, duration:"3N/4D", remarks:"Spiritual tour"},
+  {id:42, name:"Bardia National Park", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:410, dzire:6830, ertiga:11710, tempo:11710, duration:"4N/5D", remarks:""},
+  {id:43, name:"Dharan", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:470, dzire:7830, ertiga:13430, tempo:13430, duration:"4N/5D", remarks:""},
+  {id:44, name:"Koshi Tappu", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:500, dzire:8330, ertiga:14290, tempo:14290, duration:"4N/5D", remarks:""},
+  {id:45, name:"Halesi Mahadev", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:520, dzire:8670, ertiga:14860, tempo:14860, duration:"5N/6D", remarks:""},
+  {id:46, name:"Jomsom", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:520, dzire:8670, ertiga:14860, tempo:14860, duration:"5N/6D", remarks:""},
+  {id:47, name:"Muktinath", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:540, dzire:9000, ertiga:15430, tempo:15430, duration:"5N/6D", remarks:"Pilgrimage"},
+  {id:48, name:"Ilam", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:610, dzire:10170, ertiga:17430, tempo:17430, duration:"5N/6D", remarks:"Tea gardens"},
+  {id:49, name:"Shree Antu", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:630, dzire:10500, ertiga:18000, tempo:18000, duration:"5N/6D", remarks:"Sunrise view"},
+  {id:50, name:"Lukla", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:690, dzire:11500, ertiga:19710, tempo:19710, duration:"6N/7D", remarks:"Everest gateway"}
+];
+
+const DEFAULT_PACKAGES = [
+  { id:1, name:"Lumbini Express", category:"Basic", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bhairahawa, Lumbini, Lumbini Monastic Zone, Tilaurakot", includes:"Budget Hotel, Breakfast & Dinner", distance:"250 km / 6 hrs", price:3500, duration:"1N / 2D", remarks:"Min. group basis" },
+  { id:2, name:"Lumbini – Pokhara – Manakamana", category:"Basic", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Phewa Lake, Manakamana Temple", includes:"Budget Hotel, Breakfast & Dinner", distance:"680 km / 18 hrs", price:3500, duration:"2N / 3D", remarks:"Cable car ticket extra" },
+  { id:3, name:"Pokhara Lake City Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Phewa Lake, Davis Falls, Gupteshwor Cave, Bindhyabasini", includes:"Budget Hotel, Breakfast & Dinner", distance:"650 km / 16 hrs", price:4999, duration:"2N / 3D", remarks:"Standard AC vehicle" },
+  { id:4, name:"Butwal – Tansen – Lumbini", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bhairahawa, Butwal, Tansen (Palpa), Ramgram Stupa, Lumbini", includes:"Budget Hotel, Breakfast & Dinner", distance:"420 km / 10 hrs", price:4500, duration:"2N / 3D", remarks:"Heritage & hill tour" },
+  { id:5, name:"Chitwan Wildlife Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Sauraha, Chitwan National Park, Devghat, Rapti River", includes:"Budget Hotel, Breakfast & Dinner", distance:"520 km / 13 hrs", price:5500, duration:"2N / 3D", remarks:"Safari entry extra" },
+  { id:6, name:"Kathmandu Darshan Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Pashupatinath, Swayambhunath, Boudhanath, Kathmandu Durbar Sq.", includes:"Budget Hotel, Breakfast & Dinner", distance:"780 km / 20 hrs", price:6500, duration:"3N / 4D", remarks:"Temple & heritage" },
+  { id:7, name:"Pokhara – Kathmandu Basic", category:"Basic", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Manakamana, Kathmandu, Pashupatinath, Boudhanath", includes:"Budget Hotel, Breakfast & Dinner", distance:"920 km / 24 hrs", price:6500, duration:"4N / 5D", remarks:"Group rate basis" },
+  { id:8, name:"Janakpur Dham Basic", category:"Basic", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Dharan, Koshi Tappu", includes:"Budget Hotel, Breakfast & Dinner", distance:"640 km / 15 hrs", price:6999, duration:"3N / 4D", remarks:"Spiritual east tour" },
+  { id:9, name:"Nepal Classic Basic", category:"Basic", members:20, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Kathmandu, Chitwan, Manakamana", includes:"Budget Hotel, Breakfast & Dinner", distance:"1050 km / 28 hrs", price:8500, duration:"5N / 6D", remarks:"Min. 12 persons" },
+  { id:10, name:"Grand Nepal Budget", category:"Basic", members:20, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Sarangkot, Kathmandu, Nagarkot, Chitwan, Janakpur", includes:"Budget Hotel, Breakfast & Dinner", distance:"1280 km / 34 hrs", price:12500, duration:"7N / 8D", remarks:"Budget group special" },
+  { id:11, name:"New Year Special Standard", category:"Standard", members:7, vehicle:"Ertiga", start:"Gorakhpur Rly Stn", drop:"Gorakhpur Rly Stn", destinations:"Pokhara, Kathmandu, Chitwan, Pashupatinath, Boudhanath, Phewa Lake", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"980 km / 26 hrs", price:14499, duration:"5N / 6D", remarks:"Ertiga (7+) / Tempo / Innova" },
+  { id:12, name:"Pokhara Scenic Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Sarangkot, World Peace Pagoda, Begnas Lake, Rupa Lake, Pumdikot", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"690 km / 17 hrs", price:9999, duration:"3N / 4D", remarks:"Family favorite" },
+  { id:13, name:"Kathmandu Valley Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Patan Durbar Sq., Bhaktapur Durbar Sq., Garden of Dreams, Chandragiri Hills", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"810 km / 21 hrs", price:11499, duration:"3N / 4D", remarks:"All valley highlights" },
+  { id:14, name:"Bandipur – Gorkha – Pokhara", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bandipur, Gorkha Palace, Manakamana, Pokhara, Mahendra Cave, Bat Cave", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"760 km / 19 hrs", price:10999, duration:"4N / 5D", remarks:"Culture & nature" },
+  { id:15, name:"Chitwan – Pokhara Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Chitwan National Park, Sauraha, Pokhara, Phewa Lake, Bindhyabasini", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"820 km / 21 hrs", price:12499, duration:"4N / 5D", remarks:"Tharu show included" },
+  { id:16, name:"Nagarkot Sunrise Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Nagarkot, Dhulikhel, Namo Buddha, Bhaktapur", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"860 km / 22 hrs", price:12999, duration:"4N / 5D", remarks:"Himalayan sunrise view" },
+  { id:17, name:"Kakani – Kulekhani – KTM", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Kakani, Kulekhani, Shivapuri National Park", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"890 km / 23 hrs", price:13499, duration:"4N / 5D", remarks:"Offbeat scenic tour" },
+  { id:18, name:"Bardia – Lumbini Standard", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Tilaurakot, Bardia National Park", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"720 km / 18 hrs", price:13999, duration:"4N / 5D", remarks:"West Nepal wildlife" },
+  { id:19, name:"Eastern Nepal Standard", category:"Standard", members:12, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Halesi Mahadev, Dharan, Koshi Tappu", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"940 km / 24 hrs", price:14999, duration:"5N / 6D", remarks:"Temple & wetland tour" },
+  { id:20, name:"Complete Nepal Standard", category:"Standard", members:20, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Manakamana, Kathmandu, Nagarkot, Chitwan", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"1120 km / 30 hrs", price:16499, duration:"6N / 7D", remarks:"Best value family plan" },
+  { id:21, name:"2-Member Luxury Private", category:"Premium", members:2, vehicle:"Maruti Dzire", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan (Private Sightseeing)", includes:"4★/5★ Hotel, All Meals, Private Maruti Dzire", distance:"980 km / 26 hrs", price:27500, duration:"5N / 6D", remarks:"₹55,000 Total for 2" },
+  { id:22, name:"Luxury Golden Triangle", category:"Premium", members:8, vehicle:"Innova", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan National Park, Sarangkot", includes:"4★/5★ Resort, Multi-Cuisine Meals, SUV & Guide", distance:"980 km / 26 hrs", price:19999, duration:"5N / 6D", remarks:"VIP darshan & safari" },
+  { id:23, name:"Muktinath – Jomsom Premium", category:"Premium", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Jomsom, Muktinath, Bindhyabasini, Phewa Lake", includes:"4★ Hotel, All Meals, SUV / Flight Assist", distance:"1180 km / 32 hrs", price:24999, duration:"5N / 6D", remarks:"Permits extra if flight" },
+  { id:24, name:"Pokhara Royal Honeymoon", category:"Premium", members:2, vehicle:"Maruti Dzire", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Sarangkot, Begnas Lake, Rupa Lake, Pumdikot, Peace Pagoda", includes:"4★/5★ Lake Resort, All Meals, Private Car", distance:"690 km / 17 hrs", price:21999, duration:"4N / 5D", remarks:"Couple special decor" },
+  { id:25, name:"Kathmandu Heritage Luxury", category:"Premium", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Pashupatinath, Boudhanath, Patan, Bhaktapur, Chandragiri Hills", includes:"5★ Hotel, Buffet Meals, Private Guide & SUV", distance:"810 km / 21 hrs", price:22999, duration:"4N / 5D", remarks:"Guided heritage walk" },
+  { id:26, name:"Chitwan Luxury Jungle Retreat", category:"Premium", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Chitwan National Park, Sauraha, Devghat, Rapti River", includes:"4★/5★ Jungle Resort, All Meals, Jeep Safari & SUV", distance:"520 km / 13 hrs", price:18999, duration:"3N / 4D", remarks:"Guided jeep safari" },
+  { id:27, name:"Ilam & Shree Antu Tea Luxury", category:"Premium", members:8, vehicle:"Innova", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Ilam, Shree Antu, Dharan, Koshi Tappu", includes:"4★ Boutique Resort, All Meals, Private SUV", distance:"1080 km / 28 hrs", price:25999, duration:"5N / 6D", remarks:"Tea garden sunrise" },
+  { id:28, name:"Everest Gateway Lukla Add-On", category:"Premium", members:2, vehicle:"Maruti Dzire", start:"Gorakhpur", drop:"Kathmandu / GKP", destinations:"Kathmandu, Lukla (Everest Gateway), Nagarkot, Bhaktapur", includes:"4★/5★ Hotel, All Meals, SUV & Flight Coord.", distance:"1050 km + Flight", price:32999, duration:"5N / 6D", remarks:"Weather dependent" },
+  { id:29, name:"Nagarkot – Dhulikhel Wellness", category:"Premium", members:4, vehicle:"Maruti Dzire", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Nagarkot, Dhulikhel, Namo Buddha, Shivapuri", includes:"5★ Hill Resort, All Meals, Private Car & Guide", distance:"880 km / 23 hrs", price:26999, duration:"5N / 6D", remarks:"Luxury mountain stay" },
+  { id:30, name:"Grand Nepal Royal Tour", category:"Premium", members:16, vehicle:"Tempo Traveller", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Muktinath, Kathmandu, Nagarkot, Chitwan, Janakpur", includes:"5★ Luxury Hotels, All Meals, Luxury Tempo & Guide", distance:"1450 km / 38 hrs", price:34999, duration:"8N / 9D", remarks:"All-inclusive VIP" }
+];
+
+let destinations = [];
+let packages = [];
+let activeTab = 'dest';
+
+function getVehicleByMembers(m) {
+  const n = parseInt(m, 10) || 0;
+  if (n <= 4) return "Maruti Dzire";
+  if (n <= 7) return "Ertiga";
+  if (n <= 10) return "Innova";
+  return "Tempo Traveller";
+}
+
+function loadData() {
+  try {
+    const d = localStorage.getItem('nepalYatraDestV3');
+    destinations = d ? JSON.parse(d) : JSON.parse(JSON.stringify(DEFAULT_DESTINATIONS));
+  } catch(e) { destinations = JSON.parse(JSON.stringify(DEFAULT_DESTINATIONS)); }
+  try {
+    const p = localStorage.getItem('nepalYatraPkgV3');
+    packages = p ? JSON.parse(p) : JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+  } catch(e) { packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES)); }
+}
+function saveData() {
+  localStorage.setItem('nepalYatraDestV3', JSON.stringify(destinations));
+  localStorage.setItem('nepalYatraPkgV3', JSON.stringify(packages));
+}
+
+function switchTab(t) {
+  activeTab = t;
+  document.getElementById('tabDest').classList.toggle('hidden', t !== 'dest');
+  document.getElementById('tabPkg').classList.toggle('hidden', t !== 'pkg');
+  document.getElementById('tabBtnDest').classList.toggle('active', t === 'dest');
+  document.getElementById('tabBtnPkg').classList.toggle('active', t === 'pkg');
+  if (t === 'dest') { renderDestSummary(); renderDestChart(); renderDestTable(); }
+  else { renderPkgSummary(); renderPkgChart(); renderPkgTable(); }
+}
+
+function recalcAllDestPrices() {
+  const da = parseFloat(document.getElementById('rDzireAmt').value) || 200;
+  const dk = parseFloat(document.getElementById('rDzireKm').value) || 12;
+  const ea = parseFloat(document.getElementById('rErtigaAmt').value) || 200;
+  const ek = parseFloat(document.getElementById('rErtigaKm').value) || 7;
+  const ta = parseFloat(document.getElementById('rTempoAmt').value) || 200;
+  const tk = parseFloat(document.getElementById('rTempoKm').value) || 7;
+
+  destinations.forEach(d => {
+    const km = parseFloat(d.km) || 0;
+    d.dzire = Math.round((km * da) / dk);
+    d.ertiga = Math.round((km * ea) / ek);
+    d.tempo = Math.round((km * ta) / tk);
+  });
+  saveData();
+  renderDestSummary();
+  renderDestChart();
+  renderDestTable();
+}
+
+function updateDest(idx, field, val) {
+  if (['id','km','dzire','ertiga','tempo'].includes(field)) {
+    const n = parseFloat(String(val).replace(/[^0-9.]/g, ''));
+    destinations[idx][field] = isNaN(n) ? 0 : n;
+  } else {
+    destinations[idx][field] = val.trim();
+  }
+  saveData();
+  renderDestSummary();
+  renderDestChart();
+}
+
+function addCurrentItem() {
+  if (activeTab === 'dest') {
+    const nextId = destinations.length ? Math.max(...destinations.map(d => Number(d.id)||0)) + 1 : 1;
+    destinations.push({ id: nextId, name:"New Destination", pickup:"Gorakhpur Rly Stn", drop:"Gorakhpur", km:200, dzire:3333, ertiga:5714, tempo:5714, duration:"1N/2D", remarks:"" });
+    saveData(); renderDestSummary(); renderDestChart(); renderDestTable();
+  } else {
+    const nextId = packages.length ? Math.max(...packages.map(p => Number(p.id)||0)) + 1 : 1;
+    packages.push({ id: nextId, name:"New Package", category:"Standard", members:6, vehicle:"Ertiga", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara", includes:"3-Star Hotel, All Meals", distance:"650 km / 16 hrs", price:12000, duration:"3N / 4D", remarks:"" });
+    saveData(); renderPkgSummary(); renderPkgChart(); renderPkgTable();
+  }
+}
+
+function deleteDest(idx) {
+  if (confirm('Delete this destination?')) {
+    destinations.splice(idx, 1); saveData(); renderDestSummary(); renderDestChart(); renderDestTable();
+  }
+}
+
+function renderDestSummary() {
+  const avg = fn => destinations.length ? Math.round(destinations.reduce((s,d)=>s+(Number(fn(d))||0),0)/destinations.length) : 0;
+  document.getElementById('destSummary').innerHTML = `
+    <div class="stat-card"><div class="label">Total Destinations</div><div class="val">${destinations.length}</div><div class="sub">From Gorakhpur Rly Stn</div></div>
+    <div class="stat-card"><div class="label">Avg Dzire Rate</div><div class="val dzire-text">₹${avg(d=>d.dzire).toLocaleString('en-IN')}</div><div class="sub">Maruti / Sedan</div></div>
+    <div class="stat-card"><div class="label">Avg Ertiga / Innova</div><div class="val ertiga-text">₹${avg(d=>d.ertiga).toLocaleString('en-IN')}</div><div class="sub">SUV / Family</div></div>
+    <div class="stat-card"><div class="label">Avg Tempo Rate</div><div class="val tempo-text">₹${avg(d=>d.tempo).toLocaleString('en-IN')}</div><div class="sub">Group Travel</div></div>
+  `;
+}
+
+function renderDestChart() {
+  const range = document.getElementById('destRange').value;
+  let list = destinations;
+  if (range === '1-25') list = destinations.slice(0, 25);
+  else if (range === '26-50') list = destinations.slice(25, 50);
+
+  const maxP = Math.max(1000, ...list.map(d => Math.max(d.dzire||0, d.ertiga||0, d.tempo||0)));
+  const groupW = 30, gap = 8, barW = 8, padL = 55, padB = 40, padT = 24, h = 250;
+  const w = Math.max(700, padL + list.length * (groupW + gap) + 20);
+
+  let svg = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = Math.round((maxP / 4) * i);
+    const y = h - padB - ((h - padB - padT) * (v / maxP));
+    svg += `<line x1="${padL}" y1="${y}" x2="${w-10}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">₹${v.toLocaleString('en-IN')}</text>`;
+  }
+  svg += `<rect x="${padL}" y="4" width="10" height="10" fill="#1d4ed8"/><text x="${padL+14}" y="13" font-size="11" fill="#334155">Dzire</text>`;
+  svg += `<rect x="${padL+65}" y="4" width="10" height="10" fill="#b91c1c"/><text x="${padL+79}" y="13" font-size="11" fill="#334155">Ertiga/Innova</text>`;
+  svg += `<rect x="${padL+165}" y="4" width="10" height="10" fill="#b45309"/><text x="${padL+179}" y="13" font-size="11" fill="#334155">Tempo</text>`;
+
+  list.forEach((d, i) => {
+    const x = padL + i * (groupW + gap);
+    const scale = v => Math.max(2, ((h - padB - padT) * ((v||0) / maxP)));
+    const hd = scale(d.dzire), he = scale(d.ertiga), ht = scale(d.tempo);
+    svg += `<g><title>#${d.id} ${d.name} (${d.km} km) | Dzire: ₹${d.dzire} | Ertiga: ₹${d.ertiga} | Tempo: ₹${d.tempo}</title>
+      <rect x="${x}" y="${h-padB-hd}" width="${barW}" height="${hd}" fill="#1d4ed8" rx="1"/>
+      <rect x="${x+barW+1}" y="${h-padB-he}" width="${barW}" height="${he}" fill="#b91c1c" rx="1"/>
+      <rect x="${x+2*(barW+1)}" y="${h-padB-ht}" width="${barW}" height="${ht}" fill="#b45309" rx="1"/>
+      <text x="${x+13}" y="${h-padB+14}" text-anchor="middle" font-size="9.5" fill="#334155">#${d.id}</text>
+    </g>`;
+  });
+  document.getElementById('destChart').innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${svg}</svg>`;
+}
+
+function renderDestTable() {
+  const q = document.getElementById('destSearch').value.toLowerCase();
+  const tbody = document.getElementById('destTableBody');
+  tbody.innerHTML = '';
+  destinations.forEach((d, i) => {
+    const blob = `${d.id} ${d.name} ${d.pickup} ${d.drop} ${d.km} ${d.remarks}`.toLowerCase();
+    if (q && !blob.includes(q)) return;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td contenteditable="true" onblur="updateDest(${i},'id',this.innerText)">${d.id}</td>
+      <td contenteditable="true" onblur="updateDest(${i},'name',this.innerText)"><b>${d.name}</b></td>
+      <td contenteditable="true" onblur="updateDest(${i},'pickup',this.innerText)">${d.pickup}</td>
+      <td contenteditable="true" onblur="updateDest(${i},'drop',this.innerText)">${d.drop}</td>
+      <td contenteditable="true" onblur="updateDest(${i},'km',this.innerText)">${d.km}</td>
+      <td contenteditable="true" class="num-cell dzire-text" onblur="updateDest(${i},'dzire',this.innerText)">${d.dzire}</td>
+      <td contenteditable="true" class="num-cell ertiga-text" onblur="updateDest(${i},'ertiga',this.innerText)">${d.ertiga}</td>
+      <td contenteditable="true" class="num-cell tempo-text" onblur="updateDest(${i},'tempo',this.innerText)">${d.tempo}</td>
+      <td contenteditable="true" onblur="updateDest(${i},'duration',this.innerText)">${d.duration}</td>
+      <td contenteditable="true" onblur="updateDest(${i},'remarks',this.innerText)">${d.remarks}</td>
+      <td class="no-print"><button class="btn-danger" onclick="deleteDest(${i})">Del</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// TAB 2: PACKAGES
+function updatePkg(idx, field, val) {
+  if (field === 'price' || field === 'id') {
+    const n = parseFloat(String(val).replace(/[^0-9.]/g, ''));
+    packages[idx][field] = isNaN(n) ? 0 : n;
+  } else if (field === 'members') {
+    const n = parseInt(String(val).replace(/[^0-9]/g, ''), 10);
+    packages[idx].members = isNaN(n) || n < 1 ? 1 : n;
+    packages[idx].vehicle = getVehicleByMembers(packages[idx].members);
+    saveData(); renderPkgSummary(); renderPkgChart(); renderPkgTable(); return;
+  } else {
+    packages[idx][field] = val.trim();
+  }
+  saveData(); renderPkgSummary(); renderPkgChart();
+}
+function deletePkg(idx) {
+  if (confirm('Delete this package?')) {
+    packages.splice(idx, 1); saveData(); renderPkgSummary(); renderPkgChart(); renderPkgTable();
+  }
+}
+function renderPkgSummary() {
+  const b = packages.filter(p=>p.category==='Basic');
+  const s = packages.filter(p=>p.category==='Standard');
+  const pr = packages.filter(p=>p.category==='Premium');
+  const avg = arr => arr.length ? Math.round(arr.reduce((sum,p)=>sum+(Number(p.price)||0),0)/arr.length) : 0;
+  document.getElementById('pkgSummary').innerHTML = `
+    <div class="stat-card"><div class="label">Total Packages</div><div class="val">${packages.length}</div><div class="sub">${b.length} Basic · ${s.length} Std · ${pr.length} Prem</div></div>
+    <div class="stat-card"><div class="label">Avg Basic</div><div class="val dzire-text">₹${avg(b).toLocaleString('en-IN')}</div><div class="sub">Per person</div></div>
+    <div class="stat-card"><div class="label">Avg Standard</div><div class="val ertiga-text">₹${avg(s).toLocaleString('en-IN')}</div><div class="sub">Per person</div></div>
+    <div class="stat-card"><div class="label">Avg Premium</div><div class="val tempo-text">₹${avg(pr).toLocaleString('en-IN')}</div><div class="sub">Per person</div></div>
+  `;
+}
+function renderPkgChart() {
+  const cat = document.getElementById('pkgChartCat').value;
+  const list = cat === 'All' ? packages : packages.filter(p => p.category === cat);
+  const maxP = Math.max(1000, ...list.map(p => Number(p.price)||0));
+  const barW = 24, gap = 8, padL = 55, padB = 40, padT = 20, h = 220;
+  const w = Math.max(600, padL + list.length * (barW + gap) + 20);
+  const cols = { Basic:'#1d4ed8', Standard:'#b91c1c', Premium:'#b45309' };
+  let svg = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = Math.round((maxP / 4) * i);
+    const y = h - padB - ((h - padB - padT) * (v / maxP));
+    svg += `<line x1="${padL}" y1="${y}" x2="${w-10}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">₹${v.toLocaleString('en-IN')}</text>`;
+  }
+  list.forEach((p, i) => {
+    const bh = Math.max(2, ((h - padB - padT) * ((Number(p.price)||0) / maxP)));
+    const x = padL + i * (barW + gap);
+    svg += `<g><title>#${p.id} ${p.name} (${p.members} Members · ${p.vehicle}): ₹${p.price}</title>
+      <rect x="${x}" y="${h-padB-bh}" width="${barW}" height="${bh}" rx="3" fill="${cols[p.category]||'#475569'}"/>
+      <text x="${x+barW/2}" y="${h-padB+14}" text-anchor="middle" font-size="10" fill="#334155">#${p.id}</text>
+      <text x="${x+barW/2}" y="${h-padB-bh-4}" text-anchor="middle" font-size="8.5" fill="#1e293b">${Math.round((p.price||0)/1000)}k</text>
+    </g>`;
+  });
+  document.getElementById('pkgChart').innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${svg}</svg>`;
+}
+function renderPkgTable() {
+  const q = document.getElementById('pkgSearch').value.toLowerCase();
+  const cat = document.getElementById('pkgCatFilter').value;
+  const tbody = document.getElementById('pkgTableBody');
+  tbody.innerHTML = '';
+  packages.forEach((p, i) => {
+    if (cat !== 'All' && p.category !== cat) return;
+    const blob = `${p.id} ${p.name} ${p.category} ${p.members} ${p.vehicle} ${p.start} ${p.drop} ${p.destinations} ${p.includes}`.toLowerCase();
+    if (q && !blob.includes(q)) return;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td contenteditable="true" onblur="updatePkg(${i},'id',this.innerText)">${p.id}</td>
+      <td contenteditable="true" onblur="updatePkg(${i},'name',this.innerText)"><b>${p.name}</b></td>
+      <td><select onchange="updatePkg(${i},'category',this.value); renderPkgSummary(); renderPkgChart();" style="padding:2px 4px;border-radius:4px;border:1px solid #cbd5e1;">
+        <option value="Basic" ${p.category==='Basic'?'selected':''}>Basic</option>
+        <option value="Standard" ${p.category==='Standard'?'selected':''}>Standard</option>
+        <option value="Premium" ${p.category==='Premium'?'selected':''}>Premium</option>
+      </select></td>
+      <td contenteditable="true" onblur="updatePkg(${i},'members',this.innerText)"><b>${p.members}</b></td>
+      <td contenteditable="true" onblur="updatePkg(${i},'vehicle',this.innerText)">${p.vehicle}</td>
+      <td contenteditable="true" onblur="updatePkg(${i},'start',this.innerText)">${p.start}</td>
+      <td contenteditable="true" onblur="updatePkg(${i},'drop',this.innerText)">${p.drop}</td>
+      <td contenteditable="true" onblur="updatePkg(${i},'destinations',this.innerText)">${p.destinations}</td>
+      <td contenteditable="true" onblur="updatePkg(${i},'includes',this.innerText)">${p.includes}</td>
+      <td contenteditable="true" onblur="updatePkg(${i},'distance',this.innerText)">${p.distance}</td>
+      <td contenteditable="true" class="num-cell" onblur="updatePkg(${i},'price',this.innerText)">${p.price}</td>
+      <td contenteditable="true" onblur="updatePkg(${i},'duration',this.innerText)">${p.duration}</td>
+      <td contenteditable="true" onblur="updatePkg(${i},'remarks',this.innerText)">${p.remarks}</td>
+      <td class="no-print"><button class="btn-danger" onclick="deletePkg(${i})">Del</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function exportCSV() {
+  if (activeTab === 'dest') {
+    const h = ['ID','Destination','Pickup','Drop','Distance_KM','Dzire_INR','Ertiga_Innova_INR','Tempo_INR','Duration','Remarks'];
+    const r = destinations.map(d => [d.id,d.name,d.pickup,d.drop,d.km,d.dzire,d.ertiga,d.tempo,d.duration,d.remarks].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+    downloadBlob([h.join(','),...r].join('\n'), 'Nepal_Yatra_50_Destinations.csv', 'text/csv');
+  } else {
+    const h = ['ID','Package','Category','Members','Vehicle','Pickup','Drop','Destinations','Includes','Distance_Time','Price_INR','Duration','Remarks'];
+    const r = packages.map(p => [p.id,p.name,p.category,p.members,p.vehicle,p.start,p.drop,p.destinations,p.includes,p.distance,p.price,p.duration,p.remarks].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+    downloadBlob([h.join(','),...r].join('\n'), 'Nepal_Yatra_30_Packages.csv', 'text/csv');
+  }
+}
+function exportJSON() {
+  downloadBlob(JSON.stringify({ destinations, packages }, null, 2), 'Nepal_Yatra_Master_Backup_v3.json', 'application/json');
+}
+function importJSON(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.destinations) destinations = data.destinations;
+      if (data.packages) packages = data.packages;
+      saveData(); switchTab(activeTab); alert('Backup imported!');
+    } catch(err) { alert('Invalid JSON file'); }
+  };
+  r.readAsText(f);
+}
+function resetAllData() {
+  if (confirm('Reset all 50 destinations & 30 packages to default values?')) {
+    destinations = JSON.parse(JSON.stringify(DEFAULT_DESTINATIONS));
+    packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+    saveData(); switchTab(activeTab);
+  }
+}
+function downloadBlob(content, name, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name; a.click();
+}
+
+loadData();
+switchTab('dest');
+</script>
+</body>
+</html>
