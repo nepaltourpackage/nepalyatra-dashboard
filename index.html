@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepal Yatra – Editable Package & Graph Manager (Offline)</title>
+<style>
+  :root {
+    --primary: #991b1b;
+    --primary-dark: #7f1d1d;
+    --gold: #d97706;
+    --navy: #0f172a;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --basic: #1d4ed8;
+    --standard: #b91c1c;
+    --premium: #b45309;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 16px; }
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .header h1 { font-size: 1.5rem; letter-spacing: 0.3px; }
+  .header p { font-size: 0.88rem; color: #fde68a; margin-top: 4px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.15s;
+  }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: #b45309; }
+  .btn-light { background: #fff; color: var(--navy); }
+  .btn-light:hover { background: #e2e8f0; }
+  .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.5); color: #fff; }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); }
+  .btn-danger { background: #dc2626; color: #fff; padding: 5px 10px; font-size: 0.78rem; }
+  .btn-add { background: #059669; color: #fff; }
+  .btn-add:hover { background: #047857; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .stat-card .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+  .stat-card .val { font-size: 1.6rem; font-weight: 700; margin-top: 4px; color: var(--navy); }
+  .stat-card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  svg { display: block; }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .filter-bar input, .filter-bar select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+  .filter-bar input { flex: 1; min-width: 220px; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; min-width: 1250px; background: #fff; font-size: 0.84rem; }
+  th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+  }
+  td { border-bottom: 1px solid var(--border); padding: 6px 8px; vertical-align: top; }
+  tr:hover td { background: #f8fafc; }
+  td[contenteditable="true"]:focus { outline: 2px solid var(--gold); background: #fffbeb; border-radius: 3px; }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .badge-Basic { background: var(--basic); }
+  .badge-Standard { background: var(--standard); }
+  .badge-Premium { background: var(--premium); }
+  select.cat-select {
+    padding: 3px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  @media print {
+    .actions, .filter-bar, .no-print { display: none !important; }
+    body { padding: 0; background: #fff; }
+    .card, .stat-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Nepal Yatra – Offline Package & Graph Manager</h1>
+    <p>www.NepalYatra.in &nbsp;|&nbsp; +91 7800090599 &nbsp;|&nbsp; 100% Offline Editable Dashboard (No Server Needed)</p>
+  </div>
+  <div class="actions">
+    <button class="btn-add" onclick="addPackage()">+ Add Package</button>
+    <button class="btn-light" onclick="exportCSV()">Export CSV</button>
+    <button class="btn-outline" onclick="exportJSON()">Backup JSON</button>
+    <button class="btn-outline" onclick="document.getElementById('importFile').click()">Import JSON</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+    <button class="btn-gold" onclick="window.print()">Print / Save PDF</button>
+    <button class="btn-outline" onclick="resetData()">Reset Default</button>
+  </div>
+</div>
+
+<div class="summary-grid" id="summaryGrid"></div>
+
+<div class="charts-grid">
+  <div class="card">
+    <h2>
+      <span>Package Price Comparison (₹ / Person)</span>
+      <span style="font-size:0.78rem;font-weight:500;color:#64748b;">Updates live as you edit</span>
+    </h2>
+    <div class="chart-wrap" id="priceChart"></div>
+  </div>
+  <div class="card">
+    <h2>Category Summary (Avg Price & Count)</h2>
+    <div class="chart-wrap" id="categoryChart"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="filter-bar">
+    <input type="text" id="searchInput" placeholder="Search package, destination, pickup, drop, hotel..." oninput="renderTable()">
+    <select id="catFilter" onchange="renderTable()">
+      <option value="All">All Categories (30)</option>
+      <option value="Basic">Basic Packages</option>
+      <option value="Standard">Standard Packages</option>
+      <option value="Premium">Premium Packages</option>
+    </select>
+    <select id="chartCatFilter" onchange="renderCharts()">
+      <option value="All">Chart: All Packages</option>
+      <option value="Basic">Chart: Basic Only</option>
+      <option value="Standard">Chart: Standard Only</option>
+      <option value="Premium">Chart: Premium Only</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:45px">#</th>
+          <th style="width:165px">Package Name</th>
+          <th style="width:95px">Category</th>
+          <th style="width:110px">Start Point</th>
+          <th style="width:110px">Drop Point</th>
+          <th style="width:200px">Sightseeing Destinations</th>
+          <th style="width:200px">Package Includes (Hotel/Meals)</th>
+          <th style="width:110px">Distance / Time (GKP)</th>
+          <th style="width:95px">Price / Person (₹)</th>
+          <th style="width:90px">Duration (N/D)</th>
+          <th style="width:140px">Remarks</th>
+          <th class="no-print" style="width:65px">Action</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+  <div class="note">Tip: Click any cell in the table to edit directly. Changes auto-save in your browser (localStorage) and update the graphs immediately.</div>
+</div>
+
+<script>
+const DEFAULT_DATA = [
+  // 10 BASIC PACKAGES
+  { id:1, name:"Lumbini Express", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bhairahawa, Lumbini, Lumbini Monastic Zone, Tilaurakot", includes:"Budget Hotel, Breakfast & Dinner", distance:"250 km / 6 hrs", price:3500, duration:"1N / 2D", remarks:"Min. group basis" },
+  { id:2, name:"Lumbini – Pokhara – Manakamana", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Phewa Lake, Manakamana Temple", includes:"Budget Hotel, Breakfast & Dinner", distance:"680 km / 18 hrs", price:3500, duration:"2N / 3D", remarks:"Cable car ticket extra" },
+  { id:3, name:"Pokhara Lake City Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Phewa Lake, Davis Falls, Gupteshwor Cave, Bindhyabasini", includes:"Budget Hotel, Breakfast & Dinner", distance:"650 km / 16 hrs", price:4999, duration:"2N / 3D", remarks:"Standard AC vehicle" },
+  { id:4, name:"Butwal – Tansen – Lumbini", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bhairahawa, Butwal, Tansen (Palpa), Ramgram Stupa, Lumbini", includes:"Budget Hotel, Breakfast & Dinner", distance:"420 km / 10 hrs", price:4500, duration:"2N / 3D", remarks:"Heritage & hill tour" },
+  { id:5, name:"Chitwan Wildlife Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Sauraha, Chitwan National Park, Devghat, Rapti River", includes:"Budget Hotel, Breakfast & Dinner", distance:"520 km / 13 hrs", price:5500, duration:"2N / 3D", remarks:"Safari entry extra" },
+  { id:6, name:"Kathmandu Darshan Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Pashupatinath, Swayambhunath, Boudhanath, Kathmandu Durbar Sq.", includes:"Budget Hotel, Breakfast & Dinner", distance:"780 km / 20 hrs", price:6500, duration:"3N / 4D", remarks:"Temple & heritage" },
+  { id:7, name:"Pokhara – Kathmandu Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Manakamana, Kathmandu, Pashupatinath, Boudhanath", includes:"Budget Hotel, Breakfast & Dinner", distance:"920 km / 24 hrs", price:6500, duration:"4N / 5D", remarks:"Group rate basis" },
+  { id:8, name:"Janakpur Dham Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Dharan, Koshi Tappu", includes:"Budget Hotel, Breakfast & Dinner", distance:"640 km / 15 hrs", price:6999, duration:"3N / 4D", remarks:"Spiritual east tour" },
+  { id:9, name:"Nepal Classic Basic", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Kathmandu, Chitwan, Manakamana", includes:"Budget Hotel, Breakfast & Dinner", distance:"1050 km / 28 hrs", price:8500, duration:"5N / 6D", remarks:"Min. 12 persons" },
+  { id:10, name:"Grand Nepal Budget", category:"Basic", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Sarangkot, Kathmandu, Nagarkot, Chitwan, Janakpur", includes:"Budget Hotel, Breakfast & Dinner", distance:"1280 km / 34 hrs", price:12500, duration:"7N / 8D", remarks:"Budget group special" },
+
+  // 10 STANDARD PACKAGES
+  { id:11, name:"New Year Special Standard", category:"Standard", start:"Gorakhpur Rly Stn", drop:"Gorakhpur Rly Stn", destinations:"Pokhara, Kathmandu, Chitwan, Pashupatinath, Boudhanath, Phewa Lake", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"980 km / 26 hrs", price:14499, duration:"5N / 6D", remarks:"Ertiga (7+) / Tempo / Innova" },
+  { id:12, name:"Pokhara Scenic Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Sarangkot, World Peace Pagoda, Begnas Lake, Rupa Lake, Pumdikot", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"690 km / 17 hrs", price:9999, duration:"3N / 4D", remarks:"Family favorite" },
+  { id:13, name:"Kathmandu Valley Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Patan Durbar Sq., Bhaktapur Durbar Sq., Garden of Dreams, Chandragiri Hills", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"810 km / 21 hrs", price:11499, duration:"3N / 4D", remarks:"All valley highlights" },
+  { id:14, name:"Bandipur – Gorkha – Pokhara", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Bandipur, Gorkha Palace, Manakamana, Pokhara, Mahendra Cave, Bat Cave", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"760 km / 19 hrs", price:10999, duration:"4N / 5D", remarks:"Culture & nature" },
+  { id:15, name:"Chitwan – Pokhara Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Chitwan National Park, Sauraha, Pokhara, Phewa Lake, Bindhyabasini", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"820 km / 21 hrs", price:12499, duration:"4N / 5D", remarks:"Tharu show included" },
+  { id:16, name:"Nagarkot Sunrise Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Nagarkot, Dhulikhel, Namo Buddha, Bhaktapur", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"860 km / 22 hrs", price:12999, duration:"4N / 5D", remarks:"Himalayan sunrise view" },
+  { id:17, name:"Kakani – Kulekhani – KTM", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Kakani, Kulekhani, Shivapuri National Park", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"890 km / 23 hrs", price:13499, duration:"4N / 5D", remarks:"Offbeat scenic tour" },
+  { id:18, name:"Bardia – Lumbini Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Tilaurakot, Bardia National Park", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"720 km / 18 hrs", price:13999, duration:"4N / 5D", remarks:"West Nepal wildlife" },
+  { id:19, name:"Eastern Nepal Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Janakpur, Halesi Mahadev, Dharan, Koshi Tappu", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"940 km / 24 hrs", price:14999, duration:"5N / 6D", remarks:"Temple & wetland tour" },
+  { id:20, name:"Complete Nepal Standard", category:"Standard", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Manakamana, Kathmandu, Nagarkot, Chitwan", includes:"3-Star Deluxe Hotel, Breakfast, Lunch & Dinner", distance:"1120 km / 30 hrs", price:16499, duration:"6N / 7D", remarks:"Best value family plan" },
+
+  // 10 PREMIUM PACKAGES
+  { id:21, name:"2-Member Luxury Private", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan (Private Sightseeing)", includes:"4★/5★ Hotel, All Meals, Private Maruti Dzire", distance:"980 km / 26 hrs", price:27500, duration:"5N / 6D", remarks:"₹55,000 Total for 2" },
+  { id:22, name:"Luxury Golden Triangle", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Kathmandu, Chitwan National Park, Sarangkot", includes:"4★/5★ Resort, Multi-Cuisine Meals, SUV & Guide", distance:"980 km / 26 hrs", price:19999, duration:"5N / 6D", remarks:"VIP darshan & safari" },
+  { id:23, name:"Muktinath – Jomsom Premium", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Jomsom, Muktinath, Bindhyabasini, Phewa Lake", includes:"4★ Hotel, All Meals, SUV / Flight Assist", distance:"1180 km / 32 hrs", price:24999, duration:"5N / 6D", remarks:"Permits extra if flight" },
+  { id:24, name:"Pokhara Royal Honeymoon", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Pokhara, Sarangkot, Begnas Lake, Rupa Lake, Pumdikot, Peace Pagoda", includes:"4★/5★ Lake Resort, All Meals, Private SUV", distance:"690 km / 17 hrs", price:21999, duration:"4N / 5D", remarks:"Couple special decor" },
+  { id:25, name:"Kathmandu Heritage Luxury", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Pashupatinath, Boudhanath, Patan, Bhaktapur, Chandragiri Hills", includes:"5★ Hotel, Buffet Meals, Private Guide & SUV", distance:"810 km / 21 hrs", price:22999, duration:"4N / 5D", remarks:"Guided heritage walk" },
+  { id:26, name:"Chitwan Luxury Jungle Retreat", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Chitwan National Park, Sauraha, Devghat, Rapti River", includes:"4★/5★ Jungle Resort, All Meals, Jeep Safari & SUV", distance:"520 km / 13 hrs", price:18999, duration:"3N / 4D", remarks:"Guided jeep safari" },
+  { id:27, name:"Ilam & Shree Antu Tea Luxury", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Ilam, Shree Antu, Dharan, Koshi Tappu", includes:"4★ Boutique Resort, All Meals, Private SUV", distance:"1080 km / 28 hrs", price:25999, duration:"5N / 6D", remarks:"Tea garden sunrise" },
+  { id:28, name:"Everest Gateway Lukla Add-On", category:"Premium", start:"Gorakhpur", drop:"Kathmandu / GKP", destinations:"Kathmandu, Lukla (Everest Gateway), Nagarkot, Bhaktapur", includes:"4★/5★ Hotel, All Meals, SUV & Flight Coord.", distance:"1050 km + Flight", price:32999, duration:"5N / 6D", remarks:"Weather dependent" },
+  { id:29, name:"Nagarkot – Dhulikhel Wellness", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Kathmandu, Nagarkot, Dhulikhel, Namo Buddha, Shivapuri", includes:"5★ Hill Resort, All Meals, Private SUV & Guide", distance:"880 km / 23 hrs", price:26999, duration:"5N / 6D", remarks:"Luxury mountain stay" },
+  { id:30, name:"Grand Nepal Royal Tour", category:"Premium", start:"Gorakhpur", drop:"Gorakhpur", destinations:"Lumbini, Pokhara, Muktinath, Kathmandu, Nagarkot, Chitwan, Janakpur", includes:"5★ Luxury Hotels, All Meals, Innova Crysta & Guide", distance:"1450 km / 38 hrs", price:34999, duration:"8N / 9D", remarks:"All-inclusive VIP" }
+];
+
+let packages = [];
+function loadData() {
+  const saved = localStorage.getItem('nepalYatraPackagesV1');
+  if (saved) {
+    try { packages = JSON.parse(saved); return; } catch(e) {}
+  }
+  packages = JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+function saveData() {
+  localStorage.setItem('nepalYatraPackagesV1', JSON.stringify(packages));
+}
+
+function updateField(idx, field, val) {
+  if (field === 'price' || field === 'id') {
+    const num = parseFloat(String(val).replace(/[^0-9.]/g, ''));
+    packages[idx][field] = isNaN(num) ? 0 : num;
+  } else {
+    packages[idx][field] = val.trim();
+  }
+  saveData();
+  renderSummary();
+  renderCharts();
+}
+
+function addPackage() {
+  const nextId = packages.length ? Math.max(...packages.map(p => Number(p.id) || 0)) + 1 : 1;
+  packages.push({
+    id: nextId,
+    name: "New Nepal Package",
+    category: "Standard",
+    start: "Gorakhpur",
+    drop: "Gorakhpur",
+    destinations: "Pokhara, Kathmandu",
+    includes: "3-Star Hotel, Breakfast & Dinner",
+    distance: "650 km / 16 hrs",
+    price: 12000,
+    duration: "3N / 4D",
+    remarks: "Custom package"
+  });
+  saveData();
+  renderAll();
+}
+
+function deletePackage(idx) {
+  if (confirm('Delete this package?')) {
+    packages.splice(idx, 1);
+    saveData();
+    renderAll();
+  }
+}
+
+function resetData() {
+  if (confirm('Reset all 30 packages to default values?')) {
+    packages = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    saveData();
+    renderAll();
+  }
+}
+
+function renderSummary() {
+  const total = packages.length;
+  const basics = packages.filter(p => p.category === 'Basic');
+  const standards = packages.filter(p => p.category === 'Standard');
+  const premiums = packages.filter(p => p.category === 'Premium');
+  const avg = arr => arr.length ? Math.round(arr.reduce((s,p)=>s+(Number(p.price)||0),0)/arr.length) : 0;
+
+  document.getElementById('summaryGrid').innerHTML = `
+    <div class="stat-card">
+      <div class="label">Total Packages</div>
+      <div class="val">${total}</div>
+      <div class="sub">${basics.length} Basic · ${standards.length} Standard · ${premiums.length} Premium</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Avg Basic Price</div>
+      <div class="val" style="color:var(--basic)">₹${avg(basics).toLocaleString('en-IN')}</div>
+      <div class="sub">Per person (budget)</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Avg Standard Price</div>
+      <div class="val" style="color:var(--standard)">₹${avg(standards).toLocaleString('en-IN')}</div>
+      <div class="sub">Per person (3-star)</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Avg Premium Price</div>
+      <div class="val" style="color:var(--premium)">₹${avg(premiums).toLocaleString('en-IN')}</div>
+      <div class="sub">Per person (4★/5★)</div>
+    </div>
+  `;
+}
+
+function renderCharts() {
+  const filter = document.getElementById('chartCatFilter').value;
+  const list = filter === 'All' ? packages : packages.filter(p => p.category === filter);
+  const maxPrice = Math.max(1000, ...list.map(p => Number(p.price) || 0));
+
+  // Bar Chart SVG
+  const barW = 24, gap = 10, padL = 55, padB = 45, padT = 20, h = 230;
+  const w = Math.max(580, padL + list.length * (barW + gap) + 20);
+  const colors = { Basic: '#1d4ed8', Standard: '#b91c1c', Premium: '#b45309' };
+
+  let bars = '';
+  for (let i = 0; i <= 4; i++) {
+    const val = Math.round((maxPrice / 4) * i);
+    const y = h - padB - ((h - padB - padT) * (val / maxPrice));
+    bars += `<line x1="${padL}" y1="${y}" x2="${w - 10}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+    bars += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">₹${val.toLocaleString('en-IN')}</text>`;
+  }
+  list.forEach((p, i) => {
+    const price = Number(p.price) || 0;
+    const bh = Math.max(2, ((h - padB - padT) * (price / maxPrice)));
+    const x = padL + i * (barW + gap);
+    const y = h - padB - bh;
+    const col = colors[p.category] || '#475569';
+    bars += `<g>
+      <title>#${p.id} ${p.name} (${p.category}): ₹${price.toLocaleString('en-IN')}</title>
+      <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="3" fill="${col}" />
+      <text x="${x + barW/2}" y="${h - padB + 14}" text-anchor="middle" font-size="10" fill="#334155">#${p.id}</text>
+      <text x="${x + barW/2}" y="${y - 4}" text-anchor="middle" font-size="8.5" fill="#1e293b">${Math.round(price/1000)}k</text>
+    </g>`;
+  });
+  document.getElementById('priceChart').innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${bars}</svg>`;
+
+  // Category Summary Chart SVG
+  const cats = ['Basic', 'Standard', 'Premium'];
+  const cStats = cats.map(c => {
+    const items = packages.filter(p => p.category === c);
+    const avg = items.length ? Math.round(items.reduce((s,p)=>s+(Number(p.price)||0),0)/items.length) : 0;
+    return { cat: c, count: items.length, avg, color: colors[c] };
+  });
+  const maxAvg = Math.max(1000, ...cStats.map(s => s.avg));
+  const cw = 320, ch = 230, cPadL = 70, cPadR = 65;
+  let cSvg = '';
+  cStats.forEach((s, idx) => {
+    const y = 30 + idx * 62;
+    const bw = Math.max(4, (cw - cPadL - cPadR) * (s.avg / maxAvg));
+    cSvg += `<text x="8" y="${y + 18}" font-size="12" font-weight="700" fill="${s.color}">${s.cat}</text>`;
+    cSvg += `<text x="8" y="${y + 33}" font-size="10" fill="#64748b">${s.count} pkgs</text>`;
+    cSvg += `<rect x="${cPadL}" y="${y + 6}" width="${bw}" height="24" rx="4" fill="${s.color}" opacity="0.9" />`;
+    cSvg += `<text x="${cPadL + bw + 6}" y="${y + 22}" font-size="11" font-weight="700" fill="#1e293b">₹${s.avg.toLocaleString('en-IN')}</text>`;
+  });
+  document.getElementById('categoryChart').innerHTML = `<svg width="100%" height="${ch}" viewBox="0 0 ${cw} ${ch}">${cSvg}</svg>`;
+}
+
+function renderTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const cat = document.getElementById('catFilter').value;
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+
+  packages.forEach((p, idx) => {
+    if (cat !== 'All' && p.category !== cat) return;
+    const blob = `${p.id} ${p.name} ${p.category} ${p.start} ${p.drop} ${p.destinations} ${p.includes} ${p.distance} ${p.duration} ${p.remarks}`.toLowerCase();
+    if (q && !blob.includes(q)) return;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td contenteditable="true" onblur="updateField(${idx}, 'id', this.innerText)">${p.id}</td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'name', this.innerText)"><b>${p.name}</b></td>
+      <td>
+        <select class="cat-select" onchange="updateField(${idx}, 'category', this.value); renderAll();">
+          <option value="Basic" ${p.category==='Basic'?'selected':''}>Basic</option>
+          <option value="Standard" ${p.category==='Standard'?'selected':''}>Standard</option>
+          <option value="Premium" ${p.category==='Premium'?'selected':''}>Premium</option>
+        </select>
+      </td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'start', this.innerText)">${p.start}</td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'drop', this.innerText)">${p.drop}</td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'destinations', this.innerText)">${p.destinations}</td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'includes', this.innerText)">${p.includes}</td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'distance', this.innerText)">${p.distance}</td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'price', this.innerText)">${p.price}</td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'duration', this.innerText)">${p.duration}</td>
+      <td contenteditable="true" onblur="updateField(${idx}, 'remarks', this.innerText)">${p.remarks}</td>
+      <td class="no-print"><button class="btn-danger" onclick="deletePackage(${idx})">Del</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function exportCSV() {
+  const headers = ['Serial No','Package Name','Category','Start Point','Drop Point','Sightseeing Destinations','Package Includes','Distance/Time (GKP)','Price Per Person (INR)','Duration (N/D)','Remarks'];
+  const rows = packages.map(p => [p.id,p.name,p.category,p.start,p.drop,p.destinations,p.includes,p.distance,p.price,p.duration,p.remarks]
+    .map(v => `"${String(v).replace(/"/g,'""')}"`).join(','));
+  const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Nepal_Yatra_Packages.csv';
+  a.click();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(packages, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Nepal_Yatra_Backup.json';
+  a.click();
+}
+
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (Array.isArray(data)) {
+        packages = data;
+        saveData();
+        renderAll();
+        alert('Backup loaded successfully!');
+      }
+    } catch(err) { alert('Invalid JSON file.'); }
+  };
+  reader.readAsText(file);
+}
+
+function renderAll() {
+  renderSummary();
+  renderCharts();
+  renderTable();
+}
+
+loadData();
+renderAll();
+</script>
+</body>
+</html>
