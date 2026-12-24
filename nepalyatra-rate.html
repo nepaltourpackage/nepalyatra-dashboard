@@ -3,11 +3,10 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <meta name="google-site-verification" content="t0tM3jN_mRgLSFzAIYW5T2VLt7tzEY80xjb65f4QeRg" />
+    <meta name="google-site-verification" content="t0tM3jN_mRgLSFzAIYW5T2VLt7tzEY80xjb65f4QeRg" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <title>Nepal Yatra – Master Editable Rate & Interactive Graph Manager (v4
-      Offline)</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Nepal Yatra – Master Editable Rate & Interactive Graph Manager (v4 Offline)</title>
     <style>
   :root {
     --primary: #991b1b;
@@ -23,40 +22,49 @@
     --ertiga: #b91c1c;
     --tempo: #b45309;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 14px; }
+  *, *::before, *::after { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); overflow-x: hidden; max-width: 100%; }
+  body { padding: clamp(8px, 2vw, 18px); }
+
   .header {
     background: linear-gradient(135deg, var(--navy) 0%, var(--primary-dark) 100%);
     color: #fff;
-    padding: 16px 22px;
-    border-radius: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    padding: clamp(14px, 2.5vw, 22px);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-bottom: 14px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   }
-  .header h1 { font-size: 1.4rem; letter-spacing: 0.2px; }
-  .header p { font-size: 0.86rem; color: #fde68a; margin-top: 4px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  button {
+  .header h1 { font-size: clamp(1.15rem, 2.3vw, 1.5rem); letter-spacing: 0.2px; margin: 0; }
+  .header p { font-size: clamp(0.78rem, 1.5vw, 0.88rem); color: #fde68a; margin: 4px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+  @media (min-width: 992px) { .actions { width: auto; justify-content: flex-end; } }
+  .actions button {
     cursor: pointer;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     padding: 8px 13px;
     font-size: 0.83rem;
     font-weight: 600;
     transition: 0.15s;
+    flex: 1 1 auto;
+    min-width: 105px;
   }
+  @media (min-width: 768px) { .actions button { flex: 0 0 auto; min-width: unset; } }
   .btn-gold { background: var(--gold); color: #fff; }
   .btn-gold:hover { background: #b45309; }
   .btn-light { background: #fff; color: var(--navy); }
   .btn-light:hover { background: #e2e8f0; }
   .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.55); color: #fff; }
   .btn-outline:hover { background: rgba(255,255,255,0.15); }
-  .btn-danger { background: #dc2626; color: #fff; padding: 4px 8px; font-size: 0.75rem; }
+  .btn-danger { background: #dc2626; color: #fff; padding: 4px 8px; font-size: 0.75rem; border-radius: 5px; border: none; }
   .btn-add { background: #059669; color: #fff; }
   .btn-add:hover { background: #047857; }
 
@@ -68,23 +76,27 @@
     color: var(--navy);
     font-weight: 700;
     font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    flex: 1 1 240px;
   }
   .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(153,27,27,0.3); }
 
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px;
+    border-radius: 12px;
+    padding: clamp(12px, 2vw, 18px);
     margin-bottom: 14px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    min-width: 0;
   }
-  .card h2 { font-size: 1rem; margin-bottom: 10px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .card h2 { font-size: clamp(0.95rem, 1.8vw, 1.08rem); margin-bottom: 10px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
   .rate-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px 16px;
     align-items: center;
     background: #fffbeb;
     border: 1.5px solid #f59e0b;
@@ -95,7 +107,7 @@
   }
   .rate-bar label { font-weight: 700; color: #92400e; display: flex; align-items: center; gap: 6px; }
   .rate-bar input {
-    width: 72px;
+    width: 76px;
     padding: 5px 7px;
     border: 1px solid #d97706;
     border-radius: 5px;
@@ -106,14 +118,13 @@
     background: #fff;
   }
 
-  /* Interactive Live Trip Cost & Slider Card */
   .calc-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 16px;
     align-items: center;
   }
-  @media (max-width: 850px) { .calc-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 850px) { .calc-grid { grid-template-columns: minmax(0, 1fr); } }
   .calc-controls { display: flex; flex-direction: column; gap: 10px; }
   .calc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .calc-row select, .calc-row input[type="number"], .calc-row input[type="text"] {
@@ -122,6 +133,7 @@
     border-radius: 6px;
     font-size: 0.88rem;
     font-weight: 600;
+    max-width: 100%;
   }
   .slider-box {
     background: #f1f5f9;
@@ -140,7 +152,7 @@
     flex-direction: column;
     gap: 8px;
   }
-  .cost-output .big { font-size: 2rem; font-weight: 800; color: #fbbf24; }
+  .cost-output .big { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; color: #fbbf24; }
   .cost-output .meta { font-size: 0.84rem; color: #e2e8f0; }
   .mini-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .mini-bar-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
@@ -149,21 +161,21 @@
 
   .summary-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
     gap: 12px;
     margin-bottom: 14px;
   }
   .stat-card {
     background: var(--card);
     padding: 12px 14px;
-    border-radius: 8px;
+    border-radius: 10px;
     border: 1px solid var(--border);
   }
-  .stat-card .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-  .stat-card .val { font-size: 1.45rem; font-weight: 700; margin-top: 3px; color: var(--navy); }
+  .stat-card .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  .stat-card .val { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 700; margin-top: 3px; color: var(--navy); }
   .stat-card .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
-  .chart-wrap { width: 100%; overflow-x: auto; }
+  .chart-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   svg { display: block; }
 
   .filter-bar {
@@ -174,14 +186,15 @@
     margin-bottom: 10px;
   }
   .filter-bar input, .filter-bar select {
-    padding: 7px 11px;
+    padding: 8px 11px;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 7px;
     font-size: 0.86rem;
+    background: #fff;
   }
   .filter-bar input { flex: 1; min-width: 210px; }
 
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 8px; }
   table { width: 100%; border-collapse: collapse; min-width: 1050px; background: #fff; font-size: 0.83rem; }
   th {
     background: var(--navy);
@@ -202,168 +215,115 @@
   .hidden { display: none; }
   .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
   @media print {
-    .actions, .filter-bar, .no-print, .tabs { display: none !important; }
+    .actions, .filter-bar, .no-print, .tabs, .navbar-toggler { display: none !important; }
     body { padding: 0; background: #fff; }
     .card { box-shadow: none; break-inside: avoid; }
   }
-</style>
+    </style>
   </head>
   <body>
     <div class="header">
-      <div>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid px-3">
+          <a class="navbar-brand fw-bold" href="index.html">Nepal Yatra</a>
+          <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link active" href="nepalyatra-rate.html">Nepal Yatra Rate</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
 
-    <a class="navbar-brand fw-bold" href="index.html">
-      Nepal Yatra
-    </a>
-
-    <button class="navbar-toggler" type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#mainNavbar"
-      aria-controls="mainNavbar"
-      aria-expanded="false"
-      aria-label="Toggle navigation">
-
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="mainNavbar">
-
-      <ul class="navbar-nav ms-auto">
-
-        <li class="nav-item">
-          <a class="nav-link" href="index.html">Home</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="nepalyatra-rate.html">
-            Nepal Yatra Rate
-          </a>
-        </li>
-
-      </ul>
-
-    </div>
-  </div>
-</nav>
-        <h1>Nepal Yatra – Interactive Rate & Graph Manager (v4)</h1>
-        <p>www.NepalYatra.in &nbsp;|&nbsp; +91 7800090599 &nbsp;|&nbsp; प्रति
-          किमी (Per KM) रेट सेट करें, ग्राफ़ आगे बढ़ाएं और लाइव कुल खर्च (Total
-          Cost) निकालें</p>
-      </div>
-      <div class="actions">
-        <button class="btn-add" onclick="addCurrentItem()">+ Add Row</button>
-        <button class="btn-light" onclick="exportCSV()">Export CSV</button>
-        <button class="btn-outline" onclick="exportJSON()">Backup JSON</button>
-        <button class="btn-outline"
-          onclick="document.getElementById('importFile').click()">Import
-          JSON</button>
-        <input type="file" id="importFile" accept=".json" style="display:none"
-          onchange="importJSON(event)">
-        <button class="btn-gold" onclick="window.print()">Print / Save
-          PDF</button>
-        <button class="btn-outline" onclick="resetAllData()">Reset
-          Default</button>
+      <div class="header-inner">
+        <div>
+          <h1>Nepal Yatra – Interactive Rate &amp; Graph Manager (v4)</h1>
+          <p>www.NepalYatra.in &nbsp;|&nbsp; +91 7800090599 &nbsp;|&nbsp; प्रति किमी (Per KM) रेट सेट करें, ग्राफ़ आगे बढ़ाएं और लाइव कुल खर्च (Total Cost) निकालें</p>
+        </div>
+        <div class="actions">
+          <button class="btn-add" onclick="addCurrentItem()">+ Add Row</button>
+          <button class="btn-light" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-outline" onclick="exportJSON()">Backup JSON</button>
+          <button class="btn-outline" onclick="document.getElementById('importFile').click()">Import JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+          <button class="btn-gold" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn-outline" onclick="resetAllData()">Reset Default</button>
+        </div>
       </div>
     </div>
 
     <div class="tabs no-print">
-      <button class="tab-btn active" id="tabBtnDest"
-        onclick="switchTab('dest')">📍 50 Destinations & Live KM
-        Calculator</button>
-      <button class="tab-btn" id="tabBtnPkg" onclick="switchTab('pkg')">📦 30
-        Tour Packages (Basic / Standard / Premium)</button>
+      <button class="tab-btn active" id="tabBtnDest" onclick="switchTab('dest')">📍 50 Destinations &amp; Live KM Calculator</button>
+      <button class="tab-btn" id="tabBtnPkg" onclick="switchTab('pkg')">📦 30 Tour Packages (Basic / Standard / Premium)</button>
     </div>
 
     <!-- TAB 1: 50 DESTINATIONS -->
     <div id="tabDest">
-      <!-- Separate Per-KM Rate Controls -->
       <div class="rate-bar no-print">
         <span><b>🚗 तीनों गाड़ियों का अलग-अलग Rate/km सेट करें:</b></span>
-        <label>Dzire / Maruti: ₹ <input type="number" id="rateDzire" value="15"
-            step="0.5" min="1" oninput="onPerKmRateChange()"> / km</label>
-        <label>Ertiga / Innova: ₹ <input type="number" id="rateErtiga"
-            value="28" step="0.5" min="1" oninput="onPerKmRateChange()"> /
-          km</label>
-        <label>Tempo Traveller: ₹ <input type="number" id="rateTempo" value="30"
-            step="0.5" min="1" oninput="onPerKmRateChange()"> / km</label>
-        <button class="btn-gold" onclick="recalcAllDestPrices()">Apply & Update
-          All 50 Prices</button>
+        <label>Dzire / Maruti: ₹ <input type="number" id="rateDzire" value="15" step="0.5" min="1" oninput="onPerKmRateChange()"> / km</label>
+        <label>Ertiga / Innova: ₹ <input type="number" id="rateErtiga" value="28" step="0.5" min="1" oninput="onPerKmRateChange()"> / km</label>
+        <label>Tempo Traveller: ₹ <input type="number" id="rateTempo" value="30" step="0.5" min="1" oninput="onPerKmRateChange()"> / km</label>
+        <button class="btn-gold" onclick="recalcAllDestPrices()">Apply &amp; Update All 50 Prices</button>
       </div>
 
-      <!-- Interactive Live Trip Cost Calculator with Graph Slider -->
       <div class="card">
-        <h2>⚡ लाइव दूरी और किराया कैलकुलेटर (ग्राफ़ आगे बढ़ाकर Total Cost
-          देखें)</h2>
+        <h2>⚡ लाइव दूरी और किराया कैलकुलेटर (ग्राफ़ आगे बढ़ाकर Total Cost देखें)</h2>
         <div class="calc-grid">
           <div class="calc-controls">
             <div class="calc-row">
-              <label style="font-size:0.84rem;font-weight:700;">Package /
-                Destinations
-                चुनें:</label>
-              <select id="calcDestSelect" onchange="onSelectCalcDest()"
-                style="flex:1;min-width:200px;"></select>
+              <label style="font-size:0.84rem;font-weight:700;">Destination चुनें:</label>
+              <select id="calcDestSelect" onchange="onSelectCalcDest()" style="flex:1;min-width:200px;"></select>
             </div>
             <div class="calc-row">
-              <label style="font-size:0.84rem;font-weight:700;">गाड़ी
-                चुनें:</label>
+              <label style="font-size:0.84rem;font-weight:700;">गाड़ी चुनें:</label>
               <select id="calcVehicle" onchange="updateLiveCalc()">
                 <option value="dzire">Maruti Dzire</option>
                 <option value="ertiga">Ertiga / Innova</option>
                 <option value="tempo">Tempo Traveller</option>
               </select>
-              <label style="font-size:0.84rem;font-weight:700;">दूरी
-                (km):</label>
-              <input type="number" id="calcKmInput" value="130" min="1"
-                max="3000" style="width:95px;" oninput="syncSliderFromInput()">
+              <label style="font-size:0.84rem;font-weight:700;">दूरी (km):</label>
+              <input type="number" id="calcKmInput" value="130" min="1" max="3000" style="width:95px;" oninput="syncSliderFromInput()">
             </div>
             <div class="slider-box">
               <div class="slider-header">
                 <span>डिस्टेंस स्लाइडर (आगे-पीछे बढ़ाएँ)</span>
-                <span id="sliderKmLabel" style="color:var(--primary);">130
-                  km</span>
+                <span id="sliderKmLabel" style="color:var(--primary);">130 km</span>
               </div>
-              <input type="range" id="calcKmSlider" min="10" max="1500" step="5"
-                value="130" oninput="syncInputFromSlider()">
-              <div
-                style="display:flex;justify-content:space-between;font-size:0.74rem;color:#64748b;margin-top:4px;">
-                <span>10 km</span><span>500 km</span><span>1000
-                  km</span><span>1500 km</span>
+              <input type="range" id="calcKmSlider" min="10" max="1500" step="5" value="130" oninput="syncInputFromSlider()">
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:#64748b;margin-top:4px;">
+                <span>10 km</span><span>500 km</span><span>1000 km</span><span>1500 km</span>
               </div>
             </div>
           </div>
 
           <div class="cost-output">
-            <div
-              style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.6px;color:#94a3b8;"
-              id="calcTitle">Maruti Dzire — Total Cost</div>
+            <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.6px;color:#94a3b8;" id="calcTitle">Maruti Dzire — Total Cost</div>
             <div class="big" id="calcTotalCost">₹1,950</div>
             <div class="meta" id="calcFormula">130 km × ₹15/km = ₹1,950</div>
             <div class="mini-bars">
               <div class="mini-bar-row">
                 <span style="width:88px;">Dzire</span>
-                <div class="mini-bar-track"><div class="mini-bar-fill"
-                    id="barDzire"
-                    style="background:#3b82f6;width:50%;"></div></div>
-                <span style="width:72px;text-align:right;"
-                  id="lblDzire">₹1,950</span>
+                <div class="mini-bar-track"><div class="mini-bar-fill" id="barDzire" style="background:#3b82f6;width:50%;"></div></div>
+                <span style="width:72px;text-align:right;" id="lblDzire">₹1,950</span>
               </div>
               <div class="mini-bar-row">
                 <span style="width:88px;">Ertiga/Innova</span>
-                <div class="mini-bar-track"><div class="mini-bar-fill"
-                    id="barErtiga"
-                    style="background:#ef4444;width:75%;"></div></div>
-                <span style="width:72px;text-align:right;"
-                  id="lblErtiga">₹3,640</span>
+                <div class="mini-bar-track"><div class="mini-bar-fill" id="barErtiga" style="background:#ef4444;width:75%;"></div></div>
+                <span style="width:72px;text-align:right;" id="lblErtiga">₹3,640</span>
               </div>
               <div class="mini-bar-row">
                 <span style="width:88px;">Tempo</span>
-                <div class="mini-bar-track"><div class="mini-bar-fill"
-                    id="barTempo"
-                    style="background:#f59e0b;width:85%;"></div></div>
-                <span style="width:72px;text-align:right;"
-                  id="lblTempo">₹3,900</span>
+                <div class="mini-bar-track"><div class="mini-bar-fill" id="barTempo" style="background:#f59e0b;width:85%;"></div></div>
+                <span style="width:72px;text-align:right;" id="lblTempo">₹3,900</span>
               </div>
             </div>
           </div>
@@ -374,19 +334,15 @@
 
       <div class="card">
         <h2>
-          <span>Destination Price Comparison Graph (₹) — Dzire vs Ertiga/Innova
-            vs Tempo</span>
-          <span style="font-size:0.78rem;color:#64748b;">Updates live with
-            Per-KM rates & table edits</span>
+          <span>Destination Price Comparison Graph (₹) — Dzire vs Ertiga/Innova vs Tempo</span>
+          <span style="font-size:0.78rem;color:#64748b;">Updates live with Per-KM rates &amp; table edits</span>
         </h2>
         <div class="chart-wrap" id="destChart"></div>
       </div>
 
       <div class="card">
         <div class="filter-bar">
-          <input type="text" id="destSearch"
-            placeholder="Search destination, pickup, drop, distance..."
-            oninput="renderDestTable()">
+          <input type="text" id="destSearch" placeholder="Search destination, pickup, drop, distance..." oninput="renderDestTable()">
           <select id="destRange" onchange="renderDestChart()">
             <option value="1-25">Graph: Dest 1 – 25</option>
             <option value="26-50">Graph: Dest 26 – 50</option>
@@ -413,281 +369,8 @@
             <tbody id="destTableBody"></tbody>
           </table>
         </div>
-        <!-- NEPAL YATRA FOOTER START -->
-
-<footer class="bg-dark text-white mt-5">
-
-  <div class="container-fluid px-4 px-lg-5 py-5">
-
-    <div class="row g-4">
-
-      <!-- COMPANY -->
-      <div class="col-12 col-md-6 col-lg-3">
-
-        <h3 class="fw-bold text-warning">
-          🇳🇵 NepalYatra.in
-        </h3>
-
-        <p class="text-white-50 small">
-          Your Journey, Our Responsibility!
-        </p>
-
-        <p class="text-white-50 small">
-          Explore Nepal with our interactive destination
-          and tour package management system.
-        </p>
-
-        <span class="badge bg-warning text-dark">
-          50 Destinations
-        </span>
-
-        <span class="badge bg-danger">
-          30 Tour Packages
-        </span>
-
-        <span class="badge bg-success">
-          Live Rate Calculator
-        </span>
-
+        <div class="note">Tip: आप किसी भी सेल पर क्लिक करके <b>Destination, Pickup, Drop, Distance (km), Dzire/Ertiga/Tempo Price, Duration</b> या <b>Remarks</b> सीधे बदल सकते हैं। Distance (km) बदलने पर ऊपर दिए गए Per-KM रेट से उस लाइन का किराया भी अपने आप कैलकुलेट हो जाएगा।</div>
       </div>
-
-      <!-- QUICK LINKS -->
-      <div class="col-6 col-md-6 col-lg-2">
-
-        <h6 class="text-warning fw-bold text-uppercase mb-3">
-          Quick Links
-        </h6>
-
-        <ul class="list-unstyled">
-
-          <li class="mb-2">
-            <a href="https://www.NepalYatra.in"
-               class="text-white-50 text-decoration-none">
-              Home
-            </a>
-          </li>
-
-          <li class="mb-2">
-            <a href="#tabDest"
-               onclick="switchTab('dest')"
-               class="text-white-50 text-decoration-none">
-              Destinations
-            </a>
-          </li>
-
-          <li class="mb-2">
-            <a href="#tabPkg"
-               onclick="switchTab('pkg')"
-               class="text-white-50 text-decoration-none">
-              Tour Packages
-            </a>
-          </li>
-
-          <li class="mb-2">
-            <a href="#tabDest"
-               onclick="switchTab('dest')"
-               class="text-white-50 text-decoration-none">
-              Rate Calculator
-            </a>
-          </li>
-
-          <li class="mb-2">
-            <a href="tel:+917800090599"
-               class="text-white-50 text-decoration-none">
-              Contact Us
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-      <!-- DESTINATIONS -->
-      <div class="col-6 col-md-6 col-lg-2">
-
-        <h6 class="text-warning fw-bold text-uppercase mb-3">
-          Popular Places
-        </h6>
-
-        <ul class="list-unstyled text-white-50 small">
-
-          <li class="mb-2">📍 Muktinath</li>
-          <li class="mb-2">📍 Kathmandu</li>
-          <li class="mb-2">📍 Pokhara</li>
-          <li class="mb-2">📍 Lumbini</li>
-          <li class="mb-2">📍 Pashupatinath</li>
-          <li class="mb-2">📍 Chitwan</li>
-
-        </ul>
-
-      </div>
-
-      <!-- SERVICES -->
-      <div class="col-12 col-md-6 col-lg-2">
-
-        <h6 class="text-warning fw-bold text-uppercase mb-3">
-          Our Services
-        </h6>
-
-        <ul class="list-unstyled text-white-50 small">
-
-          <li class="mb-2">🚗 Private Vehicle</li>
-          <li class="mb-2">🚌 Group Tours</li>
-          <li class="mb-2">🏨 Hotel Packages</li>
-          <li class="mb-2">🛕 Religious Tours</li>
-          <li class="mb-2">🏔️ Sightseeing</li>
-          <li class="mb-2">📊 Rate Calculator</li>
-
-        </ul>
-
-      </div>
-
-      <!-- CONTACT -->
-      <div class="col-12 col-md-6 col-lg-3">
-
-        <h6 class="text-warning fw-bold text-uppercase mb-3">
-          Contact & Booking
-        </h6>
-
-        <p class="text-white-50 small mb-2">
-          📍 Gorakhpur, Uttar Pradesh, India
-        </p>
-
-        <p class="mb-2">
-          <a href="tel:+917800090599"
-             class="text-white text-decoration-none fw-bold">
-            📞 +91 78000 90599
-          </a>
-        </p>
-
-        <p class="mb-3">
-          <a href="https://www.NepalYatra.in"
-             class="text-white-50 text-decoration-none">
-            🌐 www.NepalYatra.in
-          </a>
-        </p>
-
-        <div class="d-grid gap-2">
-
-          <a href="tel:+917800090599"
-             class="btn btn-warning fw-bold">
-            📞 Call for Booking
-          </a>
-
-          <a href="https://wa.me/917800090599"
-             target="_blank"
-             rel="noopener"
-             class="btn btn-success fw-bold">
-            WhatsApp Enquiry
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- INFO STRIP -->
-    <div class="border-top border-secondary mt-4 pt-4">
-
-      <div class="row g-3 text-center">
-
-        <div class="col-6 col-lg-3">
-          <div class="bg-secondary bg-opacity-25 rounded p-3">
-            <div class="fs-4">📍</div>
-            <div class="fw-bold text-warning">50 Destinations</div>
-            <small class="text-white-50">
-              Explore Nepal
-            </small>
-          </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-          <div class="bg-secondary bg-opacity-25 rounded p-3">
-            <div class="fs-4">📦</div>
-            <div class="fw-bold text-warning">30 Packages</div>
-            <small class="text-white-50">
-              Basic to Premium
-            </small>
-          </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-          <div class="bg-secondary bg-opacity-25 rounded p-3">
-            <div class="fs-4">🚘</div>
-            <div class="fw-bold text-warning">Vehicle Options</div>
-            <small class="text-white-50">
-              Dzire, Ertiga, Innova & Tempo
-            </small>
-          </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-          <div class="bg-secondary bg-opacity-25 rounded p-3">
-            <div class="fs-4">📊</div>
-            <div class="fw-bold text-warning">Live Calculator</div>
-            <small class="text-white-50">
-              Interactive Rate Manager
-            </small>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- DISCLAIMER -->
-    <div class="alert alert-secondary bg-opacity-25 mt-4 mb-0 small">
-
-      <strong>Note:</strong>
-      Package prices, distances and vehicle rates are
-      indicative and may change. Please confirm all
-      details before booking.
-
-    </div>
-
-  </div>
-
-  <!-- COPYRIGHT -->
-  <div class="bg-black py-3 border-top border-secondary">
-
-    <div class="container-fluid px-4 px-lg-5">
-
-      <div class="row align-items-center g-2">
-
-        <div class="col-md-6 text-center text-md-start">
-
-          <small class="text-white-50">
-            © 2026–2027
-            <strong class="text-warning">
-              NepalYatra.in
-            </strong>
-            | All Rights Reserved.
-          </small>
-
-        </div>
-
-        <div class="col-md-6 text-center text-md-end">
-
-          <small class="text-white-50">
-            Designed & Managed by
-            <span class="text-warning fw-bold">
-              NepalYatra.in
-            </span>
-            | Made in India 🇮🇳
-          </small>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</footer>
-
-<!-- NEPAL YATRA FOOTER END -->
     </div>
 
     <!-- TAB 2: 30 PACKAGES -->
@@ -697,8 +380,7 @@
       <div class="card">
         <h2>
           <span>Package Price Comparison (₹ / Person)</span>
-          <select id="pkgChartCat" onchange="renderPkgChart()"
-            style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:0.82rem;">
+          <select id="pkgChartCat" onchange="renderPkgChart()" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:0.82rem;">
             <option value="All">All Packages</option>
             <option value="Basic">Basic Only</option>
             <option value="Standard">Standard Only</option>
@@ -710,9 +392,7 @@
 
       <div class="card">
         <div class="filter-bar">
-          <input type="text" id="pkgSearch"
-            placeholder="Search package, destination, vehicle, members, pickup, drop..."
-            oninput="renderPkgTable()">
+          <input type="text" id="pkgSearch" placeholder="Search package, destination, vehicle, members, pickup, drop..." oninput="renderPkgTable()">
           <select id="pkgCatFilter" onchange="renderPkgTable()">
             <option value="All">All Categories (30)</option>
             <option value="Basic">Basic Packages</option>
@@ -745,6 +425,115 @@
         </div>
       </div>
     </div>
+
+    <!-- NEPAL YATRA FOOTER START -->
+    <footer class="bg-dark text-white mt-4 rounded-3 overflow-hidden">
+      <div class="container-fluid px-4 px-lg-5 py-5">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <h3 class="fw-bold text-warning">🇳🇵 NepalYatra.in</h3>
+            <p class="text-white-50 small">Your Journey, Our Responsibility!</p>
+            <p class="text-white-50 small">Explore Nepal with our interactive destination and tour package management system.</p>
+            <span class="badge bg-warning text-dark">50 Destinations</span>
+            <span class="badge bg-danger">30 Tour Packages</span>
+            <span class="badge bg-success">Live Rate Calculator</span>
+          </div>
+          <div class="col-6 col-md-6 col-lg-2">
+            <h6 class="text-warning fw-bold text-uppercase mb-3">Quick Links</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="https://www.NepalYatra.in" class="text-white-50 text-decoration-none">Home</a></li>
+              <li class="mb-2"><a href="#tabDest" onclick="switchTab('dest')" class="text-white-50 text-decoration-none">Destinations</a></li>
+              <li class="mb-2"><a href="#tabPkg" onclick="switchTab('pkg')" class="text-white-50 text-decoration-none">Tour Packages</a></li>
+              <li class="mb-2"><a href="#tabDest" onclick="switchTab('dest')" class="text-white-50 text-decoration-none">Rate Calculator</a></li>
+              <li class="mb-2"><a href="tel:+917800090599" class="text-white-50 text-decoration-none">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-6 col-lg-2">
+            <h6 class="text-warning fw-bold text-uppercase mb-3">Popular Places</h6>
+            <ul class="list-unstyled text-white-50 small">
+              <li class="mb-2">📍 Muktinath</li>
+              <li class="mb-2">📍 Kathmandu</li>
+              <li class="mb-2">📍 Pokhara</li>
+              <li class="mb-2">📍 Lumbini</li>
+              <li class="mb-2">📍 Pashupatinath</li>
+              <li class="mb-2">📍 Chitwan</li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-6 col-lg-2">
+            <h6 class="text-warning fw-bold text-uppercase mb-3">Our Services</h6>
+            <ul class="list-unstyled text-white-50 small">
+              <li class="mb-2">🚗 Private Vehicle</li>
+              <li class="mb-2">🚌 Group Tours</li>
+              <li class="mb-2">🏨 Hotel Packages</li>
+              <li class="mb-2">🛕 Religious Tours</li>
+              <li class="mb-2">🏔️ Sightseeing</li>
+              <li class="mb-2">📊 Rate Calculator</li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <h6 class="text-warning fw-bold text-uppercase mb-3">Contact &amp; Booking</h6>
+            <p class="text-white-50 small mb-2">📍 Gorakhpur, Uttar Pradesh, India</p>
+            <p class="mb-2"><a href="tel:+917800090599" class="text-white text-decoration-none fw-bold">📞 +91 78000 90599</a></p>
+            <p class="mb-3"><a href="https://www.NepalYatra.in" class="text-white-50 text-decoration-none">🌐 www.NepalYatra.in</a></p>
+            <div class="d-grid gap-2">
+              <a href="tel:+917800090599" class="btn btn-warning fw-bold">📞 Call for Booking</a>
+              <a href="https://wa.me/917800090599" target="_blank" rel="noopener" class="btn btn-success fw-bold">WhatsApp Enquiry</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-top border-secondary mt-4 pt-4">
+          <div class="row g-3 text-center">
+            <div class="col-6 col-lg-3">
+              <div class="bg-secondary bg-opacity-25 rounded p-3">
+                <div class="fs-4">📍</div>
+                <div class="fw-bold text-warning">50 Destinations</div>
+                <small class="text-white-50">Explore Nepal</small>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="bg-secondary bg-opacity-25 rounded p-3">
+                <div class="fs-4">📦</div>
+                <div class="fw-bold text-warning">30 Packages</div>
+                <small class="text-white-50">Basic to Premium</small>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="bg-secondary bg-opacity-25 rounded p-3">
+                <div class="fs-4">🚘</div>
+                <div class="fw-bold text-warning">Vehicle Options</div>
+                <small class="text-white-50">Dzire, Ertiga, Innova &amp; Tempo</small>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="bg-secondary bg-opacity-25 rounded p-3">
+                <div class="fs-4">📊</div>
+                <div class="fw-bold text-warning">Live Calculator</div>
+                <small class="text-white-50">Interactive Rate Manager</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-secondary bg-opacity-25 mt-4 mb-0 small">
+          <strong>Note:</strong> Package prices, distances and vehicle rates are indicative and may change. Please confirm all details before booking.
+        </div>
+      </div>
+
+      <div class="bg-black py-3 border-top border-secondary">
+        <div class="container-fluid px-4 px-lg-5">
+          <div class="row align-items-center g-2">
+            <div class="col-md-6 text-center text-md-start">
+              <small class="text-white-50">© 2026–2027 <strong class="text-warning">NepalYatra.in</strong> | All Rights Reserved.</small>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+              <small class="text-white-50">Designed &amp; Managed by <span class="text-warning fw-bold">NepalYatra.in</span> | Made in India 🇮🇳</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- NEPAL YATRA FOOTER END -->
 
     <script>
 const DEFAULT_DESTINATIONS = [
@@ -847,22 +636,15 @@ function getVehicleByMembers(m) {
 }
 
 function loadData() {
-  try {
-    const r = localStorage.getItem('nepalYatraRatesV4');
-    if (r) rates = JSON.parse(r);
-  } catch(e) {}
+  try { const r = localStorage.getItem('nepalYatraRatesV4'); if (r) rates = JSON.parse(r); } catch(e) {}
   document.getElementById('rateDzire').value = rates.dzire;
   document.getElementById('rateErtiga').value = rates.ertiga;
   document.getElementById('rateTempo').value = rates.tempo;
 
-  try {
-    const d = localStorage.getItem('nepalYatraDestV4');
-    destinations = d ? JSON.parse(d) : JSON.parse(JSON.stringify(DEFAULT_DESTINATIONS));
-  } catch(e) { destinations = JSON.parse(JSON.stringify(DEFAULT_DESTINATIONS)); }
-  try {
-    const p = localStorage.getItem('nepalYatraPkgV4');
-    packages = p ? JSON.parse(p) : JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
-  } catch(e) { packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES)); }
+  try { const d = localStorage.getItem('nepalYatraDestV4'); destinations = d ? JSON.parse(d) : JSON.parse(JSON.stringify(DEFAULT_DESTINATIONS)); }
+  catch(e) { destinations = JSON.parse(JSON.stringify(DEFAULT_DESTINATIONS)); }
+  try { const p = localStorage.getItem('nepalYatraPkgV4'); packages = p ? JSON.parse(p) : JSON.parse(JSON.stringify(DEFAULT_PACKAGES)); }
+  catch(e) { packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES)); }
 }
 
 function saveData() {
@@ -971,22 +753,14 @@ function updateDest(idx, field, val) {
     destinations[idx].dzire = Math.round(km * rates.dzire);
     destinations[idx].ertiga = Math.round(km * rates.ertiga);
     destinations[idx].tempo = Math.round(km * rates.tempo);
-    saveData();
-    populateCalcDestSelect();
-    renderDestSummary();
-    renderDestChart();
-    renderDestTable();
-    return;
+    saveData(); populateCalcDestSelect(); renderDestSummary(); renderDestChart(); renderDestTable(); return;
   } else if (['id','dzire','ertiga','tempo'].includes(field)) {
     const n = parseFloat(String(val).replace(/[^0-9.]/g, ''));
     destinations[idx][field] = isNaN(n) ? 0 : n;
   } else {
     destinations[idx][field] = val.trim();
   }
-  saveData();
-  populateCalcDestSelect();
-  renderDestSummary();
-  renderDestChart();
+  saveData(); populateCalcDestSelect(); renderDestSummary(); renderDestChart();
 }
 
 function addCurrentItem() {
@@ -1082,7 +856,6 @@ function renderDestTable() {
   });
 }
 
-// TAB 2: PACKAGES
 function updatePkg(idx, field, val) {
   if (field === 'price' || field === 'id') {
     const n = parseFloat(String(val).replace(/[^0-9.]/g, ''));
